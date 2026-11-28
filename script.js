@@ -29,7 +29,7 @@ let selectedDay;
 
 function renderCalendar() {
   const challengeDays = new Map(challenges.map((challenge) => [challenge[0], challenge]));
-  const weekdays = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"];
+  const weekdays = ["PON", "WTO", "ŚRO", "CZW", "PIĄ", "SOB", "NIE"];
   const firstDay = new Date(2026, 11, 1).getDay();
   const mondayBasedOffset = firstDay === 0 ? 6 : firstDay - 1;
   const cells = weekdays.map((weekday) => `<div class="weekday">${weekday}</div>`);
