@@ -44,7 +44,7 @@ function renderCalendar() {
     const title = challenge[2];
     const isDone = done.has(day);
     if (isWeekend) return `<button class="day-card weekend" disabled aria-label="Dzień ${String(day).padStart(2, "0")}, weekend"><span class="day-number">${String(day).padStart(2, "0")}</span></button>`;
-    return `<button class="day-card ${isDone ? "done" : "open"}" data-day="${day}"><span class="day-number">${String(day).padStart(2, "0")}</span><span class="day-title">${title}</span><span class="day-status">${isDone ? "ZROBIONE" : "OTWARTE"}</span></button>`;
+    return `<button class="day-card ${isDone ? "done" : "open"}" data-day="${day}"><span class="day-number">${String(day).padStart(2, "0")}</span><span class="day-title">${title}</span><span class="day-status">${isDone ? "ZROBIONE" : "DOSTĘPNE"}</span></button>`;
   })).join("");
   calendar.querySelectorAll(".day-card").forEach((card) => card.addEventListener("click", () => openChallenge(Number(card.dataset.day))));
 }
@@ -57,7 +57,7 @@ function openChallenge(day) {
   document.querySelector("#modal-description").textContent = description;
   document.querySelector("#modal-task").textContent = task;
   document.querySelector("#modal-time").textContent = `CZAS: ${time}`;
-  document.querySelector("#done-button").textContent = done.has(day) ? "[ OZNACZ JAKO OTWARTE ]" : "[ ZROBIONE ]";
+  document.querySelector("#done-button").textContent = done.has(day) ? "[ OZNACZ JAKO DOSTĘPNE ]" : "[ ZROBIONE ]";
   modal.classList.remove("hidden");
 }
 
