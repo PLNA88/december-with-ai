@@ -28,7 +28,17 @@ const modal = document.querySelector("#modal");
 let selectedDay;
 
 function renderCalendar() {
+<<<<<<< HEAD
   calendar.innerHTML = challenges.map(([day, level, title]) => {
+=======
+  const challengeDays = new Map(challenges.map((challenge) => [challenge[0], challenge]));
+  calendar.innerHTML = Array.from({ length: 31 }, (_, index) => index + 1).map((day) => {
+    const challenge = challengeDays.get(day);
+    if (!challenge) {
+      return `<button class="day-card locked" disabled aria-label="Day ${String(day).padStart(2, "0")}, no challenge"><span class="day-number">${String(day).padStart(2, "0")}</span><span class="day-title">NO CHALLENGE</span><span class="day-status">LOCKED</span></button>`;
+    }
+    const [, level, title] = challenge;
+>>>>>>> d3c3f57 (Update calendar layout and locked days)
     const isDone = done.has(day);
     return `<button class="day-card ${isDone ? "done" : "open"}" data-day="${day}"><span class="day-number">${String(day).padStart(2, "0")}</span><span class="day-title">${title}</span><span class="day-status">${isDone ? "DONE" : "OPEN"}</span></button>`;
   }).join("");
