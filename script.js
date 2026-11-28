@@ -39,12 +39,12 @@ function renderCalendar() {
     const isWeekend = date.getDay() === 0 || date.getDay() === 6;
     const challenge = challengeDays.get(day);
     if (!challenge) {
-      return `<button class="day-card locked" disabled aria-label="Day ${String(day).padStart(2, "0")}, no challenge"><span class="day-number">${String(day).padStart(2, "0")}</span><span class="day-title">NO CHALLENGE</span><span class="day-status">LOCKED</span></button>`;
+      return `<button class="day-card locked" disabled aria-label="Dzień ${String(day).padStart(2, "0")}, bez zadania"><span class="day-number">${String(day).padStart(2, "0")}</span></button>`;
     }
     const title = challenge[2];
     const isDone = done.has(day);
-    if (isWeekend) return `<button class="day-card weekend" disabled aria-label="Day ${String(day).padStart(2, "0")}, weekend"><span class="day-number">${String(day).padStart(2, "0")}</span><span class="day-title">WEEKEND</span><span class="day-status">LOCKED</span></button>`;
-    return `<button class="day-card ${isDone ? "done" : "open"}" data-day="${day}"><span class="day-number">${String(day).padStart(2, "0")}</span><span class="day-title">${title}</span><span class="day-status">${isDone ? "DONE" : "OPEN"}</span></button>`;
+    if (isWeekend) return `<button class="day-card weekend" disabled aria-label="Dzień ${String(day).padStart(2, "0")}, weekend"><span class="day-number">${String(day).padStart(2, "0")}</span></button>`;
+    return `<button class="day-card ${isDone ? "done" : "open"}" data-day="${day}"><span class="day-number">${String(day).padStart(2, "0")}</span><span class="day-title">${title}</span><span class="day-status">${isDone ? "ZROBIONE" : "OTWARTE"}</span></button>`;
   })).join("");
   calendar.querySelectorAll(".day-card").forEach((card) => card.addEventListener("click", () => openChallenge(Number(card.dataset.day))));
 }
@@ -52,12 +52,12 @@ function renderCalendar() {
 function openChallenge(day) {
   selectedDay = challenges.find((item) => item[0] === day);
   const [, level, title, description, task, time] = selectedDay;
-  document.querySelector("#modal-level").textContent = `// DAY ${String(day).padStart(2, "0")} / ${level}`;
+  document.querySelector("#modal-level").textContent = `// DZIEŃ ${String(day).padStart(2, "0")} / ${level}`;
   document.querySelector("#modal-title").textContent = title;
   document.querySelector("#modal-description").textContent = description;
   document.querySelector("#modal-task").textContent = task;
-  document.querySelector("#modal-time").textContent = `TIME: ${time}`;
-  document.querySelector("#done-button").textContent = done.has(day) ? "[ MARK AS OPEN ]" : "[ I DID IT ]";
+  document.querySelector("#modal-time").textContent = `CZAS: ${time}`;
+  document.querySelector("#done-button").textContent = done.has(day) ? "[ OZNACZ JAKO OTWARTE ]" : "[ ZROBIONE ]";
   modal.classList.remove("hidden");
 }
 
