@@ -29,15 +29,23 @@ let selectedDay;
 
 function renderCalendar() {
   const challengeDays = new Map(challenges.map((challenge) => [challenge[0], challenge]));
-  calendar.innerHTML = Array.from({ length: 31 }, (_, index) => index + 1).map((day) => {
+  const weekdays = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"];
+  const firstDay = new Date(2026, 11, 1).getDay();
+  const mondayBasedOffset = firstDay === 0 ? 6 : firstDay - 1;
+  const cells = weekdays.map((weekday) => `<div class="weekday">${weekday}</div>`);
+  for (let index = 0; index < mondayBasedOffset; index += 1) cells.push('<div class="empty-day" aria-hidden="true"></div>');
+  calendar.innerHTML = cells.concat(Array.from({ length: 31 }, (_, index) => index + 1).map((day) => {
+    const date = new Date(2026, 11, day);
+    const isWeekend = date.getDay() === 0 || date.getDay() === 6;
     const challenge = challengeDays.get(day);
     if (!challenge) {
       return `<button class="day-card locked" disabled aria-label="Day ${String(day).padStart(2, "0")}, no challenge"><span class="day-number">${String(day).padStart(2, "0")}</span><span class="day-title">NO CHALLENGE</span><span class="day-status">LOCKED</span></button>`;
     }
     const title = challenge[2];
     const isDone = done.has(day);
+    if (isWeekend) return `<button class="day-card weekend" disabled aria-label="Day ${String(day).padStart(2, "0")}, weekend"><span class="day-number">${String(day).padStart(2, "0")}</span><span class="day-title">WEEKEND</span><span class="day-status">LOCKED</span></button>`;
     return `<button class="day-card ${isDone ? "done" : "open"}" data-day="${day}"><span class="day-number">${String(day).padStart(2, "0")}</span><span class="day-title">${title}</span><span class="day-status">${isDone ? "DONE" : "OPEN"}</span></button>`;
-  }).join("");
+  })).join("");
   calendar.querySelectorAll(".day-card").forEach((card) => card.addEventListener("click", () => openChallenge(Number(card.dataset.day))));
 }
 
