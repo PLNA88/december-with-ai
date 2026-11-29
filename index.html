@@ -14,46 +14,54 @@
       </header>
 
       <section id="home" class="hero panel">
-        <p class="eyebrow">// PRAKTYCZNY KALENDARZ AI</p>
-        <h1>Małe zadania. Konkretna praktyka.</h1>
-        <p class="hero-copy">Krótka seria ćwiczeń z AI, które można od razu odnieść do codziennej pracy.</p>
+        <div class="hero-content">
+          <p class="eyebrow">// WITAJ</p>
+          <p class="hero-intro">Przekonajmy się, jak AI może pomóc w zadaniach, które znamy z codzienności. Każde okienko to osobny eksperyment - czasem wystarczy kwadrans, <br/>żeby nauczyć się czegoś nowego.</p>
+        </div>
       </section>
 
       <section class="calendar-section" aria-labelledby="calendar-title">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">// GRUDZIEŃ 2026</p>
-            <h2 id="calendar-title">Kalendarz zadań</h2>
+            <h2 id="calendar-title">GRUDZIEŃ 2026</h2>
           </div>
           <p class="legend"><span class="legend-dot open"></span> DOSTĘPNE <span class="legend-dot locked"></span> NIEDOSTĘPNE <span class="legend-dot done"></span> ZROBIONE</p>
         </div>
         <div id="calendar" class="calendar-grid"></div>
+        <div class="garland off" aria-hidden="true"><svg class="garland-wire" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 7 L100 7"></path></svg><span class="light green"></span><span class="light amber"></span><span class="light red"></span><span class="light green"></span><span class="light amber"></span><span class="light red"></span><span class="light green"></span><span class="light amber"></span><span class="light red"></span><span class="light green"></span><span class="light amber"></span><span class="light red"></span><span class="light green"></span><span class="light amber"></span><span class="light red"></span><span class="light green"></span><span class="light amber"></span><span class="light red"></span></div>
       </section>
 
       <section class="about panel">
         <p class="eyebrow">// JAK TO DZIAŁA</p>
         <p>Wybierz dzień, wykonaj zadanie i zaznacz je jako zrobione. To miejsce do eksperymentowania — bez oceniania i bez obowiązku nadrabiania.</p>
-        <p class="muted">Masz ciekawy rezultat? Podziel się nim w Teams.</p>
+        <p class="muted">Masz ciekawy rezultat? Podziel się nim na Teams.</p>
       </section>
 
-      <footer>DECEMBER WITH AI <span>•</span> BEZ RANKINGU <span>•</span> BEZ PRESJI</footer>
+      <footer>DECEMBER WITH AI <span>•</span> PAULINA GIGOWSKA</footer>
     </main>
-    <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-level">
       <div class="modal-card">
         <button id="close-modal" class="close" aria-label="Zamknij">[ X ]</button>
-        <p id="modal-level" class="eyebrow"></p>
-        <h2 id="modal-title"></h2>
+        <p id="modal-level" class="eyebrow"><span id="modal-day"></span> | <strong id="modal-title"></strong></p>
         <p id="modal-description" class="modal-description"></p>
-        <div class="task-box">
-          <p class="eyebrow">// DZISIEJSZE ZADANIE</p>
-          <p id="modal-task"></p>
+        <div class="challenge-sections">
+          <section class="task-prompt-box">
+            <p id="modal-task" class="task-content"></p>
+            <pre id="modal-start" class="prompt-box"></pre>
+          </section>
+          <section class="challenge-section takeaway">
+            <p id="modal-takeaway"></p>
+          </section>
+          <button id="more-button" class="more-button" type="button">[ CHCĘ ZROBIĆ WIĘCEJ ]</button>
+          <section id="pro-section" class="challenge-section challenge-section--accent pro-section" hidden>
+            <p id="modal-pro"></p>
+          </section>
         </div>
         <div class="modal-actions">
-          <span id="modal-time" class="muted"></span>
           <button id="done-button" class="button">[ I DID IT ]</button>
         </div>
       </div>
     </div>
-    <script src="./script.js"></script>
+    <script src="./script.js?v=20261129-5"></script>
   </body>
 </html>
