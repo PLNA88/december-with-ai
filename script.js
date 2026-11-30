@@ -1,59 +1,107 @@
 const challenges = [
-  [1, "AI BASICS", "THE ANATOMY OF A PROMPT", "Zobacz, jak cel, kontekst i oczekiwany format zmieniają odpowiedź AI.", "Porównaj proste polecenie z uporządkowanym promptem do analizy syntetycznego SQL.", "15–30 MIN"],
-  [2, "AI BASICS", "CONTEXT IS KING", "AI nie zna środowiska, reguł ani założeń, których mu nie podasz.", "Opisz ten sam problem diagnostyczny najpierw bez kontekstu, a potem z kontekstem. Porównaj wyniki.", "15–30 MIN"],
-  [3, "AI BASICS", "CONTROL THE OUTPUT", "Dobra odpowiedź powinna mieć format, którego możesz użyć.", "Poproś AI o tę samą analizę jako tabelę, checklistę i plan diagnostyczny. Wybierz najlepszy format.", "15–30 MIN"],
-  [4, "AI BASICS", "DON'T STOP AT THE FIRST ANSWER", "Iteracja pomaga korygować założenia i poprawiać odpowiedzi.", "Weź odpowiedź z wcześniejszego dnia i popraw ją w dwóch iteracjach, używając konkretnych kryteriów.", "15–30 MIN"],
-  [7, "DATA & SQL", "SQL TRANSLATOR", "SQL zaczyna się od logiki problemu, nie od składni.", "Opisz problem, a AI niech najpierw rozpisze źródła danych, relacje, filtry i oczekiwany rezultat.", "15–30 MIN"],
-  [8, "DATA & SQL", "QUERY DETECTIVE", "Objaw nie jest jeszcze przyczyną.", "Przedstaw syntetyczne query i błąd. Poproś o hipotezy, poziom pewności i minimalne testy.", "15–30 MIN"],
-  [9, "DATA & SQL", "THE JOIN TRAP", "JOIN może mnożyć rekordy, gdy kardynalność jest inna niż zakładamy.", "Zbadaj, skąd bierze się nadmiar rekordów. Nie używaj DISTINCT jako pierwszej naprawy.", "15–30 MIN"],
-  [10, "DATA & SQL", "SQL CODE REVIEW", "Działające query może mieć błędy logiczne i przypadki brzegowe.", "Poproś AI o review syntetycznego SQL i sposób weryfikacji każdej uwagi.", "15–30 MIN"],
-  [11, "DATA & SQL", "THINK BEFORE YOU UPDATE", "Przed zmianą danych trzeba znać zakres, ryzyka i sposób kontroli.", "Na syntetycznym scenariuszu przygotuj SELECT kontrolny, plan zmiany i walidację po zmianie. Niczego nie uruchamiaj produkcyjnie.", "15–30 MIN"],
-  [14, "DATA DETECTIVES", "FIND THE STORY", "Lepsze pytanie często rozpoczyna lepszą analizę.", "Na syntetycznych danych znajdź potencjalne wzorce i zaproponuj sposób ich sprawdzenia.", "15–30 MIN"],
-  [15, "DATA DETECTIVES", "ANOMALY HUNTER", "Anomalia jest sygnałem do sprawdzenia, nie automatycznie błędem.", "Znajdź podejrzane rekordy i rozdziel potwierdzone naruszenia od przypadków wymagających kontekstu.", "15–30 MIN"],
-  [16, "DATA DETECTIVES", "FOLLOW THE DATA", "Śledzenie przepływu pomaga znaleźć etap, na którym powstaje rozjazd.", "Rozpisz syntetyczny proces etapami i przygotuj plan lokalizacji rozbieżności.", "15–30 MIN"],
-  [17, "DATA DETECTIVES", "HYPOTHESIS LAB", "Hipoteza jest użyteczna dopiero wtedy, gdy można ją sprawdzić.", "Wygeneruj kilka możliwych przyczyn problemu i do każdej dodaj test potwierdzający oraz obalający.", "15–30 MIN"],
-  [18, "DATA DETECTIVES", "FACTS VS. FICTION", "Pewny ton AI nie jest dowodem.", "Podziel odpowiedź AI na fakty, interpretacje, założenia i niewiadome.", "15–30 MIN"],
-  [21, "AUTOMATE IT", "PYTHON WITHOUT FEAR", "Skrypt to powtarzalny zestaw instrukcji, który warto rozumieć.", "Z pomocą AI stwórz mały, bezpieczny skrypt i przetestuj go na sztucznych danych.", "15–30 MIN"],
-  [22, "AUTOMATE IT", "FILE INTELLIGENCE", "Proste skrypty mogą analizować pliki bez ręcznej pracy.", "Przygotuj odczytowy raport o plikach w wybranym folderze. Niczego nie usuwaj ani nie zmieniaj.", "15–30 MIN"],
-  [23, "AUTOMATE IT", "CLEAN IT UP", "Jakość danych decyduje o jakości dalszej analizy.", "Na małym syntetycznym pliku znajdź niespójności i zaprojektuj bezpieczne czyszczenie.", "15–30 MIN"],
-  [28, "FINAL / BONUS", "FIND IT", "Wybierz czynność powtarzalną, uciążliwą lub podatną na pomyłki.", "Opisz problem, obecny sposób pracy i efekt, który chciałabyś/chciałbyś osiągnąć.", "15–30 MIN"],
-  [29, "FINAL / BONUS", "BUILD IT", "Zaprojektuj pierwszą wersję rozwiązania z pomocą AI.", "Zbuduj mały prototyp. Skup się na działającym minimum, nie na perfekcji.", "15–30 MIN"],
-  [30, "FINAL / BONUS", "TEST IT", "Dobre rozwiązanie trzeba sprawdzić także na trudnych przypadkach.", "Przygotuj testy, przypadki brzegowe i poprawki do prototypu.", "15–30 MIN"],
-  [31, "FINAL / BONUS", "SHOW IT", "Warto pokazać rezultat, odkrycie albo ciekawą porażkę.", "Dobrowolnie opowiedz na Teams, co powstało, czego się dowiedziałaś/eś lub co warto zachować.", "15–30 MIN"]
+  { day: 1, title: "THE BETTER PROMPT" },
+  { day: 2, title: "CONTEXT IS KING" },
+  { day: 3, title: "CONTROL THE OUTPUT" },
+  { day: 4, title: "DON'T STOP AT THE FIRST ANSWER" },
+  { day: 7, title: "SQL TRANSLATOR" },
+  { day: 8, title: "QUERY DETECTIVE" },
+  { day: 9, title: "THE JOIN TRAP" },
+  { day: 10, title: "SQL CODE REVIEW" },
+  { day: 11, title: "THINK BEFORE YOU UPDATE" },
+  { day: 14, title: "FIND THE STORY" },
+  { day: 15, title: "ANOMALY HUNTER" },
+  { day: 16, title: "FOLLOW THE DATA" },
+  { day: 17, title: "HYPOTHESIS LAB" },
+  { day: 18, title: "FACTS VS. FICTION" },
+  { day: 21, title: "PYTHON WITHOUT FEAR" },
+  { day: 22, title: "FILE INTELLIGENCE" },
+  { day: 23, title: "CLEAN IT UP" },
+  { day: 28, title: "FIND IT" },
+  { day: 29, title: "BUILD IT" },
+  { day: 30, title: "TEST IT" },
+  { day: 31, title: "SHOW IT" }
 ];
 
-const firstWeekDetails = {
+const challengeDetails = {
   1: {
-    knowledge: "Dobry prompt przekazuje nie tylko polecenie, ale też cel, kontekst, zakres i oczekiwany format odpowiedzi.",
-    why: "Uporządkowana instrukcja pomaga AI analizować problem zamiast zgadywać, co mamy na myśli.",
-    challenge: "Porównaj proste polecenie z uporządkowanym promptem do analizy syntetycznego SQL. Sprawdź, co zmieniło się w odpowiedzi.",
-    start: "Przeanalizuj poniższe zapytanie SQL. Wyjaśnij: co robi, z jakich tabel korzysta, jakie ma potencjalne problemy i gdzie mogą wystąpić błędne wyniki. Nie poprawiaj zapytania, dopóki nie przedstawisz analizy.\n\n[WSTAW SQL]",
-    pro: "Wymuś analizę etapami: zrozumienie zadania → zależności → ryzyka → diagnostyka → propozycja rozwiązania. Porównaj wynik z prostym promptem.",
-    takeaway: "Nie musisz znać odpowiedzi, żeby dobrze poprowadzić AI. Musisz wiedzieć, czego od niego oczekujesz."
+    blocks: [
+      { type: "plain", content: "AI potrafi odpowiedzieć na niemal każde pytanie. Ale im lepiej wie, co chcemy osiągnąć, w jakich warunkach i w jakiej formie - tym mniej dostajemy odpowiedzi w stylu „to zależy”." },
+      { type: "group", className: "task-prompt-box", blocks: [
+        { type: "text", content: "Masz do kupienia prezent dla współpracownika. Wiesz o nim niewiele, masz budżet 50 zł i nie chcesz kupować kolejnej rzeczy, która wyląduje na dnie szuflady. Najpierw wpisz do AI tylko:" },
+        { type: "prompt", content: "Wymyśl prezent dla współpracownika do 50 zł." },
+        { type: "text", content: "Przeczytaj odpowiedź. A następnie spróbuj w nowym czacie trochę konkretniej pokierować AI:" },
+        { type: "prompt", content: "Pomóż mi znaleźć prezent dla współpracownika.\n\nBudżet: maksymalnie 50 zł.\nOsoba: [krótki opis zainteresowań lub tego, co o niej wiem].\nChcę uniknąć typowych, nudnych prezentów.\nPodaj 5 propozycji, do każdej dopisz dlaczego może być trafiona i dla kogo raczej się nie sprawdzi.\n\nNie proponuj prezentów przekraczających budżet." },
+        { type: "text", content: "Czy odpowiedź zmieniła się na lepsze? Czy propozycje są bardziej trafione? Czy AI przestało zgadywać, a zaczęło uwzględniać Twoje potrzeby?" }
+      ] }
+    ],
+    extendedBlocks: [
+      { type: "group", className: "task-prompt-box", blocks: [
+        { type: "text", content: "Nie poprawiaj promptu tylko przez dodawanie kolejnych zdań.\nZastanów się, jakich informacji naprawdę brakuje, żeby AI wykonało zadanie dobrze.\n\nSpróbuj przygotować własną wersję promptu, uwzględniając:\ncel - czego właściwie szukasz,\nkontekst – dla kogo, w jakiej sytuacji,\nograniczenia – czego AI ma unikać,\nwynik – jak ma wyglądać odpowiedź. \n\nNa koniec wykorzystaj ten sam schemat do czegoś z pracy. Np. poproś AI o przeanalizowanie fragmentu modułu lub opisanie błędu, ale tak, aby odpowiedź była dopasowana do Twojego konkretnego celu np. gotowego komentarza z wyjaśnieniem biznesowym do Jira." }
+      ] }
+    ],
+    takeaway: "AI nie czyta w myślach. Dobre polecenie potrafi zmienić przeciętną odpowiedź w coś naprawdę użytecznego."
   },
   2: {
-    knowledge: "AI nie zna środowiska, reguł biznesowych ani założeń, których mu nie podasz. Kontekst zmienia znaczenie problemu.",
-    why: "Ten sam objaw może wymagać innej diagnozy zależnie od systemu, ograniczeń i tego, co zostało już sprawdzone.",
-    challenge: "Przedstaw ten sam problem diagnostyczny w dwóch wersjach: bez kontekstu i z kontekstem. Porównaj odpowiedzi.",
-    start: "Pomóż mi przeanalizować problem. Najpierw podsumuj, co rozumiesz z opisu. Wskaż brakujące informacje i założenia. Nie proponuj rozwiązania, dopóki nie wypunktujesz, czego jeszcze nie wiemy.\n\nProblem: [OPIS]\nKontekst: [SYSTEM / OGRANICZENIA / CO SPRAWDZONO / OCZEKIWANY EFEKT]",
-    pro: "Dodawaj kontekst etapami i obserwuj, które informacje najbardziej zmieniają jakość odpowiedzi.",
-    takeaway: "Czasem najlepszą poprawą promptu nie jest lepsze pytanie, lecz dodanie brakujących informacji."
+    blocks: [
+      { type: "plain", content: "Dostajesz zgłoszenie: 'Uczestnik dokonał wpłaty na IKZE. System zwrócił część środków. Klient nie rozumie dlaczego.' Na pierwszy rzut oka brzmi jak prosty problem. Ale czy AI wie, o limit z którego roku chodzi? Ile uczestnik wpłacił wcześniej? Jakie zasady produktu obowiązują w danym TFI? Jak działa nasz moduł rozliczający wpłaty?\n\nNie wie. Jeśli nie dostanie tych informacji, może próbować uzupełnić brakujące elementy samodzielnie. A wtedy otrzymasz odpowiedź, która brzmi sensownie, ale niekoniecznie ma wiele wspólnego\n z rzeczywistością." },
+      { type: "group", className: "task-prompt-box", blocks: [
+        { type: "text", content: "Na początek nie podawaj żadnego dodatkowego kontekstu. Wklej do AI samo zgłoszenie:" },
+        { type: "prompt", content: "Klient wpłacił środki na IKZE, ale system zwrócił część wpłaty. Wyjaśnij, dlaczego mogło do tego dojść." },
+        { type: "text", content: "Przeczytaj odpowiedź. Zwróć uwagę, jakie założenia przyjęło AI\n i czy wskazało kilka możliwych przyczyn.\n\nTeraz uzupełnij historię:" },
+        { type: "prompt", content: "Przeanalizuj ponownie ten problem.\n\n- IKZE ma roczny limit wpłat, rozpatrujemy rok 2026\n- Klient dokonał już w tym roku wpłaty 6 tys. zł i 4 tys. zł.\n- Omawiana nowa wpłata to 4 tys. zł.\n- Moduł sprawdza, czy kolejna wpłata nie przekracza pozostałego limitu.\n- Nadwyżka może zostać zwrócona.\n\nPodaj możliwe przyczyny i wskaż, jakie dodatkowe informacje pozwoliłyby rozstrzygnąć, która z nich jest prawdziwa." },
+        { type: "text", content: "Porównaj obie odpowiedzi. Co zmieniło się po dodaniu kilku informacji? Czy AI zmieniło swoje podejście? Czy wcześniej sugerowało coś, co po uzupełnieniu kontekstu przestało być prawdopodobne?" }
+      ] },
+      { type: "plain", className: "takeaway", content: "AI zna to, co mu podasz. Brak kontekstu to przestrzeń, w której zaczyna zgadywać, żeby Cię szczęśliwić pełniejszą odpowiedzią." }
+    ],
+    extendedBlocks: [
+      { type: "group", className: "task-prompt-box", blocks: [
+        { type: "text", content: "Wybierz dowolny problem, który znasz z pracy, lub wymyśl własny scenariusz.\n\nNie opowiadaj AI od razu całej historii. Zaczynaj od krótkiego opisu, a następnie dodawaj informacje, które mogą zmienić diagnozę.\n\nObserwuj:\n- Czy AI zmienia swoją hipotezę?\n- Która informacja okazała się najważniejsza?\n- Czy wcześniej AI przyjęło coś za pewnik, czego nie wiedziało?\n\nNa koniec spróbuj celowo nie podać jednej ważnej informacji. Zobacz, czy AI dopyta, czy po prostu ją sobie wymyśli." }
+      ] }
+    ]
   },
   3: {
-    knowledge: "Możesz sterować strukturą, długością, odbiorcą, kolejnością analizy i ograniczeniami odpowiedzi.",
-    why: "Odpowiedź jest użyteczna dopiero wtedy, gdy da się ją łatwo przeczytać, zweryfikować i wykorzystać w pracy.",
-    challenge: "Poproś AI o tę samą analizę w co najmniej dwóch formatach, np. jako tabelę, checklistę i plan diagnostyczny. Wybierz najlepszy.",
-    start: "Przeanalizuj problem w formie tabeli z kolumnami: etap, co sprawdzić, dlaczego, wynik/obserwacja, kolejny krok. Nie powtarzaj opisu problemu. Oddziel fakty od hipotez.\n\n[OPIS PROBLEMU]",
-    pro: "Dobierz format samodzielnie. Porównaj checklistę, tabelę i krótką instrukcję pod kątem wykonania zadania, nie tylko wyglądu.",
-    takeaway: "Dobra odpowiedź to nie tylko poprawna treść — to treść w formie, której możesz użyć."
+    blocks: [
+      { type: "plain", content: "AI może przygotować odpowiedź na niemal każde pytanie, ale sama odpowiedź to nie zawsze to, czego potrzebujesz. Czasem dostaniesz długi opis, gdy potrzebujesz szybkiej checklisty. Innym razem tabeli, porównania, instrukcji krok po kroku albo krótkiej informacji, którą możesz przekazać komuś z zespołu.\n\nNie musisz za każdym razem ręcznie porządkować odpowiedzi. Możesz powiedzieć AI, jak ma przedstawić informacje, żeby były dla Ciebie użyteczne. Dziś sprawdźmy, jak ta sama wiedza może wyglądać zupełnie inaczej w zależności od tego, czego potrzebujesz." },
+      { type: "group", className: "task-prompt-box", blocks: [
+        { type: "text", content: "Załóżmy, że przygotowujesz świąteczne spotkanie i chcesz zaplanować kilka potraw. Masz ograniczony czas, dlatego zależy Ci nie tylko na przepisach, ale też na sensownym rozłożeniu pracy.\n\nPoproś AI o przygotowanie planu." },
+        { type: "prompt", content: "Pomóż mi przygotować 3 potrawy na świąteczne spotkanie.\n\nMam maksymalnie 2 godziny na przygotowanie.\nChcę, aby potrawy były stosunkowo proste i nie wymagały skomplikowanych składników.\n\nPrzygotuj propozycję menu oraz opisz, jak przygotować wszystkie potrawy." },
+        { type: "text", content: "Przeczytaj odpowiedź. Czy jest dla Ciebie wygodna? Czy wiesz,\n od czego zacząć? Czy potrafisz łatwo ocenić, ile czasu zajmie przygotowanie wszystkiego? Zmieńmy sposób prezentacji odpowiedzi. Nie zmieniaj menu. Poproś AI, aby uporządkowało przygotowania\n w inny sposób." },
+        { type: "prompt", content: "Nie zmieniaj zaproponowanych potraw.\n\nPrzygotuj plan ich wykonania w formie harmonogramu:\n- podziel przygotowania na konkretne czynności,\n- określ orientacyjny czas każdej z nich,\n- zaznacz, które czynności mogę wykonywać równolegle,\n- uwzględnij limit 2 godzin.\n\nPrzedstaw wynik w tabeli z kolumnami:\nCzas | Czynność | Uwagi." },
+        { type: "text", content: "Sprawdź, czy możesz pójść jeszcze krok dalej. Poproś o zmianę harmonogramu w checklistę, którą możesz odznaczać w trakcie przygotowań." },
+        { type: "prompt", content: "Przekształć przygotowany harmonogram w checklistę.\n\nPodziel zadania na etapy, zachowaj kolejność tam, gdzie jest istotna, i oznacz czynności, które można wykonać równolegle.\n\nNie dodawaj nowych potraw ani nie zmieniaj założeń planu." },
+        { type: "text", content: "Zastanów się, która forma była dla Ciebie najbardziej użyteczna. Czy wolałeś opis, tabelę, czy checklistę? A może potrzebujesz jeszcze innej formy?" }
+      ] },
+      { type: "plain", className: "takeaway", content: "Nie chodzi tylko o to, co AI Ci odpowie. Ważne jest również, w jakiej formie dostaniesz odpowiedź." }
+    ],
+    extendedBlocks: [
+      { type: "group", className: "task-prompt-box", blocks: [
+        { type: "text", content: "Wykorzystaj problem, z którym spotkałeś się w pracy. Możesz poprosić AI np. o analizę logów, czy wyjaśnienie fragmentu SQL.\nNie skupiaj się tym razem na samej odpowiedzi. Zastanów się,\n w jakiej formie byłoby Ci najłatwiej z niej skorzystać.\n\nSpróbuj poprosić AI o przedstawienie tego samego materiału\n w trzech różnych formach, np.:\-listy rzeczy do sprawdzenia podczas diagnozy.\n- tabeli z hipotezami, możliwymi przyczynami i sposobu ich weryfikacji.\n-instrukcji prowadzącej przez analizę problemu.\n-krótkiego podsumowania, które możesz przekazać innej osobie.\n\nMożesz wykorzystać prompt:" },
+        { type: "prompt", content: "Przedstaw swoją poprzednią odpowiedź w 3 różnych formach:\n\n1. Checklistę – co powinienem kolejno sprawdzić.\n2. Tabelę – możliwe przyczyny, ich objawy i sposób weryfikacji.\n3. Krótkie podsumowanie – najważniejsze informacje, max 5 punktów.\n\n Nie zmieniaj wniosków ani nie dodawaj nowych założeń. Zmień jedynie sposób przedstawienia informacji." },
+        { type: "text", content: "Porównaj wyniki. Która forma faktycznie pomaga Ci w rozwiązaniu problemu? Czy AI potrafi przygotować wynik, który możesz wykorzystać bez dodatkowego porządkowania?" }
+      ] }
+    ]
   },
   4: {
-    knowledge: "Pierwsza odpowiedź AI jest punktem wyjścia. Możesz korygować założenia, zawężać problem i wymuszać weryfikację.",
-    why: "Iteracja pozwala zauważyć braki i błędy, których nie widać przy jednorazowym pytaniu.",
-    challenge: "Weź odpowiedź z wcześniejszego challenge’u i popraw ją w co najmniej dwóch iteracjach, używając konkretnych kryteriów.",
-    start: "Oceń swoją poprzednią odpowiedź. Wskaż: co jest niepewne, jakie założenia przyjąłeś, czego nie uwzględniłeś i co może być błędne. Następnie popraw odpowiedź, zachowując poprawne elementy.\n\n[POPRZEDNIA ODPOWIEDŹ]",
-    pro: "Poproś najpierw o diagnozę jakości odpowiedzi, potem o plan poprawy, a dopiero na końcu o wersję poprawioną. Porównaj obie wersje.",
-    takeaway: "AI jest partnerem w procesie, a nie jednorazowym generatorem odpowiedzi."
+    blocks: [
+      { type: "plain", content: "Pierwsza odpowiedź AI nie musi być tą ostateczną. Często jest jedynie punktem wyjścia - może zawierać niepotrzebne informacje, pomijać istotne szczegóły, być zbyt skomplikowana albo po prostu nie trafiać w to, czego oczekujesz.\n\nZamiast zaczynać rozmowę od nowa lub pisać prompt od zera, możesz pracować na tym, co już otrzymałeś. Doprecyzować jeden element, zmienić założenia, wskazać co Ci nie odpowiada i poprosić o poprawę konkretnego fragmentu.\n\nDobra współpraca z AI nie kończy się na zadaniu pytania. Czasami najwięcej wartości pojawia się dopiero w kolejnych wiadomościach." },
+      { type: "group", className: "task-prompt-box", blocks: [
+        { type: "text", content: "Wróć do planu przygotowań świątecznych z wczorajszego zadania. Nie twórz nowego menu, spróbuj ulepszyć to, które już masz.\n\n1. Przyjrzyj się dotychczasowej odpowiedzi.\nZastanów się, co można poprawić. Może plan zawiera zbyt dużo czynności wykonywanych osobno? Może niepotrzebnie angażujesz się w kilka rzeczy jednocześnie? A może kolejność przygotowań nie jest optymalna?\n\n2. Poproś AI o ocenę obecnego rozwiązania." },
+        { type: "prompt", content: "Przyjrzyj się przygotowanemu wcześniej menu i planowi przygotowań.\n\nChciałbym go ulepszyć:\n- ograniczyć liczbę czynności wykonywanych osobno,\n- lepiej wykorzystać dostępny czas,\n- uprościć przygotowanie,\n- zachować wszystkie zaproponowane potrawy.\n\nNajpierw wskaż 3 rzeczy, które można poprawić i wyjaśnij, dlaczego.\nNa razie nie przygotowuj nowego planu." },
+        { type: "text", content: "Przeczytaj propozycje. Czy zgadzasz się z AI? Czy zauważyło coś, na co sam nie zwróciłeś uwagi?\n\n3. Wybierz poprawki i wprowadź je.\nNie musisz akceptować wszystkich propozycji. Wybierz te, które faktycznie mają sens, i kontynuuj rozmowę." },
+        { type: "prompt", content: "Wprowadź poprawki nr 1 i 3 z zaproponowanej listy.\n\nZachowaj pozostałe elementy planu bez zmian.\nPrzygotuj jego poprawioną wersję w formie harmonogramu.\n\nNa końcu krótko opisz, co zmieniłeś." },
+        { type: "text", content: "Porównaj nowy plan z poprzednim. Czy rzeczywiście jest lepszy? Czy AI poprawiło wskazane elementy, czy przy okazji zmieniło coś, co wcześniej działało dobrze?" }
+      ] },
+      { type: "plain", className: "takeaway", content: "Nie musisz zaczynać od nowa. Dopracowuj, kwestionuj i poprawiaj - najlepsze rozwiązanie często powstaje dopiero w kolejnych iteracjach." }
+    ],
+    extendedBlocks: [
+      { type: "group", className: "task-prompt-box", blocks: [
+        { type: "text", content: "Wykorzystaj dowolną odpowiedź AI, którą otrzymałeś w poprzednich dniach, albo pracuj nad problemem związanym z Twoimi codziennymi zadaniami. Może to być analiza diagnoza problemu na podstawie logów, czy skrypt który chciałbyś uprościć lub zoptymalizować.\n\nSpróbuj przeprowadzić kilka iteracji zamiast prosić AI\n o przygotowanie wszystkiego od nowa. Np. poprzez ocenę:" },
+        { type: "prompt", content: "Nie zaczynaj od przepisywania rozwiązania.\n\nPrzeanalizuj swoją poprzednią odpowiedź pod kątem:\n- poprawności,\n- brakujących informacji,\n- niepotrzebnych elementów,\n- możliwych uproszczeń.\n\nWskaż 3 konkretne rzeczy, które warto poprawić.\nNie wprowadzaj jeszcze żadnych zmian." },
+        { type: "text", content: "a następnie ulepszenie:" },
+        { type: "prompt", content: "Wprowadź wybrane przeze mnie poprawki:\n[WSTAW, CO CHCESZ ZMIENIĆ]\n\nZachowaj wszystkie pozostałe elementy, które są poprawne.\nNie zmieniaj niczego, co nie jest związane ze wskazanymi poprawkami.\n\nPrzygotuj poprawioną wersję i krótko opisz wprowadzone zmiany." },
+        { type: "text", content: "Jeśli pracujesz nad kodem, nie ograniczaj się do zaakceptowania gotowej poprawki. Sprawdź, co się zmieniło, dlaczego AI zaproponowało takie rozwiązanie i czy nie wpłynęło ono na pozostałe elementy. W przypadku skryptów lub zapytań SQL testuj rozwiązanie na bezpiecznych danych i nie uruchamiaj zmian bez wcześniejszej weryfikacji." }
+      ] }
+    ]
   }
 };
 
@@ -62,28 +110,30 @@ const calendar = document.querySelector("#calendar");
 const modal = document.querySelector("#modal");
 let selectedDay;
 
-const garland = document.querySelector(".garland");
-if (new Date() >= new Date(2026, 11, 6)) garland.classList.remove("off");
+const warsawDateFormatter = new Intl.DateTimeFormat("en-US", {
+  timeZone: "Europe/Warsaw",
+  year: "numeric",
+  month: "numeric",
+  day: "numeric",
+  hour: "numeric",
+  minute: "numeric",
+  second: "numeric",
+  hourCycle: "h23"
+});
 
 function isChallengeAvailable(day) {
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: "Europe/Warsaw",
-    year: "numeric",
-    month: "numeric",
-    day: "numeric",
-    hour: "numeric",
-    minute: "numeric",
-    second: "numeric",
-    hourCycle: "h23"
-  }).formatToParts(new Date());
+  const parts = warsawDateFormatter.formatToParts(new Date());
   const current = Object.fromEntries(parts.map(({ type, value }) => [type, Number(value)]));
   const nowInWarsaw = Date.UTC(current.year, current.month - 1, current.day, current.hour, current.minute, current.second);
-  const unlockTime = Date.UTC(2026, 11, day, 0, 0, 1);
+  const unlockTime = Date.UTC(2026, 10, day, 0, 0, 1);
   return nowInWarsaw >= unlockTime;
 }
 
+const garland = document.querySelector(".garland");
+if (isChallengeAvailable(6)) garland.classList.remove("off");
+
 function renderCalendar() {
-  const challengeDays = new Map(challenges.map((challenge) => [challenge[0], challenge]));
+  const challengeDays = new Map(challenges.map((challenge) => [challenge.day, challenge]));
   const weekdays = ["PON", "WTO", "ŚRO", "CZW", "PIĄ", "SOB", "NIE"];
   const firstDay = new Date(2026, 11, 1).getDay();
   const mondayBasedOffset = firstDay === 0 ? 6 : firstDay - 1;
@@ -96,16 +146,12 @@ function renderCalendar() {
     if (!challenge) {
       return `<button class="day-card locked" disabled aria-label="Dzień ${String(day).padStart(2, "0")}, bez zadania"><span class="day-number">${String(day).padStart(2, "0")}</span><span class="day-status">NIEDOSTĘPNE</span></button>`;
     }
-    const title = challenge[2];
     const isDone = done.has(day);
     const isAvailable = isChallengeAvailable(day);
     if (isWeekend) return `<button class="day-card weekend" disabled aria-label="Dzień ${String(day).padStart(2, "0")}, weekend"><span class="day-number">${String(day).padStart(2, "0")}</span></button>`;
-    if (!isAvailable) return `<button class="day-card locked scheduled-locked" disabled aria-label="Dzień ${String(day).padStart(2, "0")}, ${title}, niedostępne"><span class="day-number">${String(day).padStart(2, "0")}</span><span class="day-title">${title}</span><span class="day-status">NIEDOSTĘPNE</span></button>`;
-    return `<button class="day-card ${isDone ? "done" : "open"}" data-day="${day}"><span class="day-number">${String(day).padStart(2, "0")}</span><span class="day-title">${title}</span><span class="day-status">${isDone ? "ZROBIONE" : "DOSTĘPNE"}</span></button>`;
+    if (!isAvailable) return `<button class="day-card locked scheduled-locked" disabled aria-label="Dzień ${String(day).padStart(2, "0")}, ${challenge.title}, niedostępne"><span class="day-number">${String(day).padStart(2, "0")}</span><span class="day-title">${challenge.title}</span><span class="day-status">NIEDOSTĘPNE</span></button>`;
+    return `<button class="day-card ${isDone ? "done" : "open"}" data-day="${day}"><span class="day-number">${String(day).padStart(2, "0")}</span><span class="day-title">${challenge.title}</span><span class="day-status">${isDone ? "ZROBIONE" : "DOSTĘPNE"}</span></button>`;
   })).join("");
-  calendar.querySelectorAll(".day-card[data-day]").forEach((card) => {
-    card.onclick = () => openChallenge(Number(card.dataset.day));
-  });
 }
 
 document.addEventListener("click", (event) => {
@@ -114,34 +160,57 @@ document.addEventListener("click", (event) => {
 });
 
 function openChallenge(day) {
-  selectedDay = challenges.find((item) => item[0] === day);
-  const [, level, title, description, task, time] = selectedDay;
-  const details = firstWeekDetails[day] || {
-    knowledge: description,
-    why: "Zastosuj ćwiczenie na syntetycznym przykładzie i sprawdź, czy wynik jest użyteczny w praktyce.",
-    challenge: task,
-    start: "Zacznij od opisu problemu lub danych wskazanych w challenge’u.",
+  selectedDay = challenges.find((item) => item.day === day);
+  const { title } = selectedDay;
+  const details = challengeDetails[day] || {
+    blocks: [
+      { type: "text", content: "Treść tego zadania jest jeszcze w przygotowaniu." },
+      { type: "text", content: "Szczegóły zadania pojawią się tutaj wkrótce." }
+    ],
     pro: "Rozszerz zadanie o własne kryteria, test lub przypadek brzegowy.",
     takeaway: "Zweryfikuj wynik AI, zanim wykorzystasz go w pracy."
   };
   document.querySelector("#modal-day").textContent = `// DZIEŃ ${String(day).padStart(2, "0")}`;
   document.querySelector("#modal-title").textContent = title;
-  document.querySelector("#modal-description").textContent = `${details.knowledge} ${details.why}`;
-  document.querySelector("#modal-task").textContent = details.challenge || task;
-  ["start", "pro", "takeaway"].forEach((key) => {
-    document.querySelector(`#modal-${key}`).textContent = details[key];
-  });
+  renderBlocks(details.blocks, document.querySelector("#modal-content"));
+  renderBlocks(details.extendedBlocks || (details.pro ? [{ type: "text", content: details.pro }] : []), document.querySelector("#pro-section"));
+  renderBlocks(details.takeaway ? [{ type: "plain", className: "takeaway", content: details.takeaway }] : [], document.querySelector("#takeaway-section"));
   document.querySelector("#pro-section").hidden = true;
   document.querySelector("#more-button").textContent = "[ CHCĘ ZROBIĆ WIĘCEJ ]";
-  document.querySelector("#done-button").textContent = done.has(day) ? "[ OZNACZ JAKO DOSTĘPNE ]" : "[ ZROBIONE ]";
+  document.querySelector("#done-button").textContent = done.has(day) ? "[ ODZNACZ JAKO ZROBIONE ]" : "[ ZROBIONE ]";
   modal.classList.remove("hidden");
   modal.style.display = "grid";
 }
 
+function renderBlocks(blocks, container) {
+  container.innerHTML = "";
+  blocks.forEach((block) => {
+    const { type, content, className = "" } = block;
+    const section = document.createElement("section");
+    const sectionClass = type === "plain" ? "modal-description" : type === "group" ? "" : "challenge-section";
+    section.className = `${sectionClass} ${className}`.trim();
+
+    if (type === "group") {
+      block.blocks.forEach((child) => appendBlock(section, child));
+    } else {
+      appendBlock(section, block);
+    }
+
+    container.appendChild(section);
+  });
+}
+
+function appendBlock(container, { type, content }) {
+  const element = document.createElement(type === "prompt" ? "pre" : "p");
+  element.className = type === "prompt" ? "prompt-box" : "task-content";
+  element.textContent = content;
+  container.appendChild(element);
+}
+
 document.querySelector("#done-button").addEventListener("click", () => {
-  if (done.has(selectedDay[0])) done.delete(selectedDay[0]); else done.add(selectedDay[0]);
+  if (done.has(selectedDay.day)) done.delete(selectedDay.day); else done.add(selectedDay.day);
   localStorage.setItem("december-done", JSON.stringify([...done]));
-  renderCalendar(); openChallenge(selectedDay[0]);
+  renderCalendar(); openChallenge(selectedDay.day);
 });
 document.querySelector("#more-button").addEventListener("click", () => {
   const proSection = document.querySelector("#pro-section");
