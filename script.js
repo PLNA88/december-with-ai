@@ -102,13 +102,81 @@ const challengeDetails = {
         { type: "text", content: "Jeśli pracujesz nad kodem, nie ograniczaj się do zaakceptowania gotowej poprawki. Sprawdź, co się zmieniło, dlaczego AI zaproponowało takie rozwiązanie i czy nie wpłynęło ono na pozostałe elementy. W przypadku skryptów lub zapytań SQL testuj rozwiązanie na bezpiecznych danych i nie uruchamiaj zmian bez wcześniejszej weryfikacji." }
       ] }
     ]
+  },
+  7: {
+    blocks: [
+      { type: "plain", content: "Otrzymujesz zgłoszenie, że oświadczenie dotyczące wypłaty transferowej z PPE jest niekompletne i nie przechodzi dalej. Należy ustalić przyczynę niekompletności, wskazać brakujące lub nieprawidłowo uzupełnione informacje oraz określić, które pola wymagają poprawy.\n\nMożna od razu zacząć przeglądać tabele, szukać rekordów\n i pisać kolejne zapytania SQL. Tylko od czego zacząć? Jakich danych szukać? Co ze sobą powiązać? Które informacje są istotne, a które mogą nas jedynie rozpraszać?\n\nZanim zaczniesz pisać SQL, spróbuj uporządkować problem.\n\nAI może pomóc Ci przełożyć opis zgłoszenia na konkretny plan działania - wskazać, jakich danych potrzebujesz, jakie zależności warto sprawdzić i jak krok po kroku dojść do odpowiedzi.\n\nDzisiaj nie chodzi o wygenerowanie gotowego zapytania. Chodzi o to, aby nauczyć się myśleć o problemie w sposób, który pozwoli Ci to zapytanie zbudować." },
+      { type: "group", className: "task-prompt-box", blocks: [
+        { type: "text", content: "1. Wklej do AI sam opis problemu. Nie dodawaj jeszcze struktury tabel ani szczegółów technicznych." },
+        { type: "prompt", content: "Otrzymałem zgłoszenie:\nOświadczenie dotyczące wypłaty transferowej z PPE jest niekompletne. Należy ustalić, dlaczego i jakie informacje są niekompletne lub nieprawidłowe.\n\nNie pisz jeszcze zapytania SQL.\n\nPomóż mi przeanalizować problem i przygotować plan działania.\n\nWskaż:\n- co konkretnie powinniśmy ustalić,\n- jakich danych będziemy potrzebować,\n- jakie obszary systemu warto sprawdzić,\n- jakie możliwe przyczyny należy rozważyć,\n- w jakiej kolejności przeprowadzić analizę.\n\nNie zakładaj struktury bazy ani sposobu działania systemu. Jeśli czegoś nie wiesz, zaznacz to jako niewiadomą." },
+        { type: "text", content: "Czy zaproponowało sensowny kierunek? Czy uwzględniło coś, na co sam byś nie wpadł? Czy może założyło sposób działania systemu, którego w rzeczywistości nie zna?\n\n2. Masz już wstępny plan. Teraz spróbuj uporządkować go tak, aby poszczególne punkty można było przełożyć na zapytanie SQL.\n\nNie pozwól AI od razu pisać kodu. Najpierw niech przygotuje logiczną strukturę analizy." },
+        { type: "prompt", content: "Na podstawie opisu problemu przygotuj plan analizy danych, który pozwoli ustalić, dlaczego oświadczenie dotyczące wypłaty transferowej z PPE zostało uznane za niekompletne.\n\nChcemy ustalić:\n- jakie pola oświadczenia są wymagane,\n- które z nich zostały uzupełnione,\n- czy występują pola brakujące,\n- czy jakieś dane zostały uzupełnione nieprawidłowo,\n- co decyduje o uznaniu oświadczenia za kompletne lub niekompletne.\n\nNie pisz jeszcze SQL.\n\nPodziel analizę na etapy. Przy każdym etapie wskaż:\n- co sprawdzamy,\n- jakich danych potrzebujemy,\n- czego możemy się dowiedzieć z wyniku.\n\nNie zakładaj, jak działa walidacja w naszym systemie. Jeśli nie znasz reguł lub struktury danych, wskaż, jakich informacji potrzebujesz." },
+        { type: "text", content: "Zwróć uwagę, czy AI potrafi rozbić problem na mniejsze, logiczne kroki, zamiast proponować jedno wielkie zapytanie, które ma sprawdzić wszystko jednocześnie.\n\n3. Jeśli przygotowany plan ma sens, przejdź do kolejnego etapu. Poproś AI o przykładowe zapytanie, które będzie realizować zaproponowaną logikę." },
+        { type: "prompt", content: "Na podstawie zaakceptowanego planu przygotuj przykładowe zapytanie SQL.\n\nNie znasz rzeczywistej struktury mojej bazy, dlatego:\n- użyj przykładowych nazw tabel i kolumn,\n- zaznacz wyraźnie wszystkie przyjęte założenia,\n- nie wymyślaj reguł biznesowych, których nie podałem.\n\nPodziel zapytanie na logiczne sekcje.\nWyjaśnij, za co odpowiada każda z nich i w jaki sposób realizuje wcześniej ustalony plan.\n\nZależy mi na czytelnym zapytaniu, które będę mógł później dostosować do rzeczywistej struktury bazy." },
+        { type: "text", content: "Nie musisz teraz tworzyć działającego zapytania dla swojej bazy. Spróbuj zrozumieć, jak AI przełożyło plan na SQL\n i czy potrafisz powiązać poszczególne fragmenty kodu\n z etapami analizy." }
+      ] },
+      { type: "plain", className: "takeaway", content: "Zanim zapytasz bazę o odpowiedź, najpierw zrozum, czego właściwie chcesz się dowiedzieć." }
+    ],
+    extendedBlocks: [
+      { type: "group", className: "task-prompt-box", blocks: [
+        { type: "text", content: "Teraz spróbuj zrobić to samo, ale na problemie, który rzeczywiście znasz.\n\nWybierz dowolne zgłoszenie lub przypadek z pracy, w którym musiałeś szukać danych w bazie, aby ustalić przyczynę problemu. Może to być nieprawidłowa wartość wyliczana przez moduł, czy operacja, która nie została wykonana tak, jak oczekiwano.\n\nSpróbuj przejść cały proces samodzielnie, wykorzystując AI jako wsparcie:\n\n1. Opisz problem własnymi słowami.\n2. Poproś AI o przygotowanie planu analizy.\n3. Uzupełnij kontekst, jeśli AI czegoś nie wie.\n4. Podziel analizę na etapy.\n5. Dopiero na końcu poproś o SQL.\n\nMożesz stopniowo dodawać do rozmowy strukturę tabel\n i obserwować, jak zmienia się plan AI." }
+      ] }
+    ]
   }
 };
 
-const done = new Set(JSON.parse(localStorage.getItem("december-done") || "[]"));
+const challengeDays = new Set(challenges.map(({ day }) => day));
+
+function loadCompletedDays() {
+  const storedProgress = localStorage.getItem("december-done");
+  if (!storedProgress) return new Set();
+
+  let parsedProgress;
+  try {
+    parsedProgress = JSON.parse(storedProgress);
+  } catch (error) {
+    console.warn("Ignoring malformed saved progress in localStorage.", error);
+    return new Set();
+  }
+
+  if (!Array.isArray(parsedProgress)) {
+    console.warn("Ignoring saved progress in localStorage because it is not an array.");
+    return new Set();
+  }
+
+  const validDays = parsedProgress.filter((day) => Number.isInteger(day) && challengeDays.has(day));
+  if (validDays.length !== parsedProgress.length) {
+    console.warn("Ignoring invalid day values in saved progress.");
+  }
+  return new Set(validDays);
+}
+
+function preventPolishOrphans(content) {
+  return content.replace(/(^|[^\p{L}\p{N}_])([aiouwz]) (?=\p{L})/giu, "$1$2\u00A0");
+}
+
+function formatTextNodes(element) {
+  for (const child of element.childNodes) {
+    if (child.nodeType === 3) {
+      child.textContent = preventPolishOrphans(child.textContent);
+    } else {
+      formatTextNodes(child);
+    }
+  }
+}
+
+const done = loadCompletedDays();
 const calendar = document.querySelector("#calendar");
 const modal = document.querySelector("#modal");
+const garland = document.querySelector(".garland");
 let selectedDay;
+let modalOpenerDay;
+
+document.querySelectorAll(".hero-intro, .about .intro-copy, .about .muted").forEach(formatTextNodes);
+
+// Progi są przygotowane pod kolejne świąteczne atrakcje.
+// Licznik pozostaje wewnętrzny — nie pokazujemy go bezpośrednio na stronie.
+const festiveThresholds = [4, 7, 9, 14, 15, 17, 18, 21];
 
 const warsawDateFormatter = new Intl.DateTimeFormat("en-US", {
   timeZone: "Europe/Warsaw",
@@ -125,12 +193,20 @@ function isChallengeAvailable(day) {
   const parts = warsawDateFormatter.formatToParts(new Date());
   const current = Object.fromEntries(parts.map(({ type, value }) => [type, Number(value)]));
   const nowInWarsaw = Date.UTC(current.year, current.month - 1, current.day, current.hour, current.minute, current.second);
-  const unlockTime = Date.UTC(2026, 10, day, 0, 0, 1);
+  const unlockTime = Date.UTC(2026, 11, day, 0, 0, 1);
   return nowInWarsaw >= unlockTime;
 }
 
-const garland = document.querySelector(".garland");
-if (isChallengeAvailable(6)) garland.classList.remove("off");
+function updateFestiveProgress() {
+  const completedCount = done.size;
+
+  festiveThresholds.forEach((threshold) => {
+    document.body.classList.toggle(`festive-${threshold}`, completedCount >= threshold);
+  });
+
+  // Pierwszy próg uruchamia istniejącą girlandę.
+  garland.classList.toggle("off", completedCount < festiveThresholds[0]);
+}
 
 function renderCalendar() {
   const challengeDays = new Map(challenges.map((challenge) => [challenge.day, challenge]));
@@ -156,7 +232,10 @@ function renderCalendar() {
 
 document.addEventListener("click", (event) => {
   const card = event.target.closest(".day-card[data-day]");
-  if (card) openChallenge(Number(card.dataset.day));
+  if (card) {
+    modalOpenerDay = Number(card.dataset.day);
+    openChallenge(modalOpenerDay);
+  }
 });
 
 function openChallenge(day) {
@@ -176,10 +255,12 @@ function openChallenge(day) {
   renderBlocks(details.extendedBlocks || (details.pro ? [{ type: "text", content: details.pro }] : []), document.querySelector("#pro-section"));
   renderBlocks(details.takeaway ? [{ type: "plain", className: "takeaway", content: details.takeaway }] : [], document.querySelector("#takeaway-section"));
   document.querySelector("#pro-section").hidden = true;
+  document.querySelector(".modal-body").scrollTop = 0;
   document.querySelector("#more-button").textContent = "[ CHCĘ ZROBIĆ WIĘCEJ ]";
   document.querySelector("#done-button").textContent = done.has(day) ? "[ ODZNACZ JAKO ZROBIONE ]" : "[ ZROBIONE ]";
   modal.classList.remove("hidden");
   modal.style.display = "grid";
+  modal.focus();
 }
 
 function renderBlocks(blocks, container) {
@@ -201,24 +282,72 @@ function renderBlocks(blocks, container) {
 }
 
 function appendBlock(container, { type, content }) {
-  const element = document.createElement(type === "prompt" ? "pre" : "p");
-  element.className = type === "prompt" ? "prompt-box" : "task-content";
-  element.textContent = content;
+  if (type === "prompt") {
+    const entry = document.createElement("div");
+    entry.className = "prompt-entry";
+    const element = document.createElement("pre");
+    element.className = "prompt-box";
+    element.textContent = content;
+
+    const copyButton = document.createElement("button");
+    copyButton.className = "copy-prompt";
+    copyButton.type = "button";
+    copyButton.textContent = "[ KOPIUJ ]";
+    copyButton.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(content);
+        copyButton.textContent = "[ SKOPIOWANO ]";
+      } catch (error) {
+        console.error("Nie udało się skopiować promptu.", error);
+        copyButton.textContent = "[ BŁĄD KOPIOWANIA ]";
+      }
+    });
+
+    entry.appendChild(element);
+    entry.appendChild(copyButton);
+    container.appendChild(entry);
+    return;
+  }
+
+  const element = document.createElement("p");
+  element.className = "task-content";
+  element.textContent = preventPolishOrphans(content);
   container.appendChild(element);
 }
 
 document.querySelector("#done-button").addEventListener("click", () => {
   if (done.has(selectedDay.day)) done.delete(selectedDay.day); else done.add(selectedDay.day);
   localStorage.setItem("december-done", JSON.stringify([...done]));
-  renderCalendar(); openChallenge(selectedDay.day);
+  updateFestiveProgress();
+  renderCalendar();
+  closeModal();
 });
 document.querySelector("#more-button").addEventListener("click", () => {
   const proSection = document.querySelector("#pro-section");
   proSection.hidden = !proSection.hidden;
   document.querySelector("#more-button").textContent = proSection.hidden ? "[ CHCĘ ZROBIĆ WIĘCEJ ]" : "[ UKRYJ ZADANIE DODATKOWE ]";
 });
-const closeModal = () => { modal.classList.add("hidden"); modal.style.display = "none"; };
+const closeModal = () => {
+  if (modal.classList.contains("hidden")) return;
+  modal.classList.add("hidden");
+  modal.style.display = "none";
+  const opener = document.querySelector(`.day-card[data-day="${modalOpenerDay}"]`);
+  if (opener) opener.focus();
+};
 document.querySelector("#close-modal").addEventListener("click", closeModal);
 modal.addEventListener("click", (event) => { if (event.target === modal) closeModal(); });
+modal.addEventListener("keydown", (event) => {
+  if (event.key !== "Tab") return;
+  const first = document.querySelector("#close-modal");
+  const last = document.querySelector("#done-button");
+  if (event.shiftKey && (document.activeElement === first || document.activeElement === modal)) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+});
 document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeModal(); });
+updateFestiveProgress();
 renderCalendar();
