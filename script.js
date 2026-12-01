@@ -183,7 +183,7 @@ function isChallengeAvailable(day) {
   const parts = warsawDateFormatter.formatToParts(new Date());
   const current = Object.fromEntries(parts.map(({ type, value }) => [type, Number(value)]));
   const nowInWarsaw = Date.UTC(current.year, current.month - 1, current.day, current.hour, current.minute, current.second);
-  const unlockTime = Date.UTC(2026, 10, day, 0, 0, 1);
+  const unlockTime = Date.UTC(2026, 11, day, 0, 0, 1);
   return nowInWarsaw >= unlockTime;
 }
 
