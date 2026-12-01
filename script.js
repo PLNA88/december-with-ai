@@ -43,41 +43,31 @@ const challengeDetails = {
   },
   2: {
     blocks: [
-      { type: "plain", content: "Dostajesz zgłoszenie: 'Uczestnik dokonał wpłaty na IKZE. System zwrócił część środków. Klient nie rozumie dlaczego.' Na pierwszy rzut oka brzmi jak prosty problem. Ale czy AI wie, o limit z którego roku chodzi? Ile uczestnik wpłacił wcześniej? Jakie zasady produktu obowiązują w danym TFI? Jak działa nasz moduł rozliczający wpłaty?\n\nNie wie. Jeśli nie dostanie tych informacji, może próbować uzupełnić brakujące elementy samodzielnie. A wtedy otrzymasz odpowiedź, która brzmi sensownie, ale niekoniecznie ma wiele wspólnego\n z rzeczywistością." },
+      { type: "plain", content: "AI nie zna naszych systemów, wewnętrznych zasad ani wyjątków od standardowych reguł. Jeśli czegoś mu nie przekażesz, spróbuje uzupełnić braki na podstawie ogólnej wiedzy i prawdopodobnych scenariuszy.\n\n Problem w tym, że prawdopodobna przyczyna niekoniecznie jest tą właściwą." },
       { type: "group", className: "task-prompt-box", blocks: [
-        { type: "text", content: "Na początek nie podawaj żadnego dodatkowego kontekstu. Wklej do AI samo zgłoszenie:" },
-        { type: "prompt", content: "Klient wpłacił środki na IKZE, ale system zwrócił część wpłaty. Wyjaśnij, dlaczego mogło do tego dojść." },
-        { type: "text", content: "Przeczytaj odpowiedź. Zwróć uwagę, jakie założenia przyjęło AI\n i czy wskazało kilka możliwych przyczyn.\n\nTeraz uzupełnij historię:" },
-        { type: "prompt", content: "Przeanalizuj ponownie ten problem.\n\n- IKZE ma roczny limit wpłat, rozpatrujemy rok 2026\n- Klient dokonał już w tym roku wpłaty 6 tys. zł i 4 tys. zł.\n- Omawiana nowa wpłata to 4 tys. zł.\n- Moduł sprawdza, czy kolejna wpłata nie przekracza pozostałego limitu.\n- Nadwyżka może zostać zwrócona.\n\nPodaj możliwe przyczyny i wskaż, jakie dodatkowe informacje pozwoliłyby rozstrzygnąć, która z nich jest prawdziwa." },
-        { type: "text", content: "Porównaj obie odpowiedzi. Co zmieniło się po dodaniu kilku informacji? Czy AI zmieniło swoje podejście? Czy wcześniej sugerowało coś, co po uzupełnieniu kontekstu przestało być prawdopodobne?" }
+        { type: "text", content: "Otrzymujesz zgłoszenie dotyczące zlecenia: „Nabycie na kwotę 200 zł zostało odrzucone. Nie wiemy dlaczego.”\n\nZapytaj AI, co mogło być przyczyną.\n Przeanalizuj odpowiedź, ile z przedstawionych możliwości to fakty, a ile tylko przypuszczenia?\n\nNastępnie spróbuj ponownie, dodając kontekst, który znasz z codzienności: informacje o obowiązujących wewnętrznie zasadach (np. kwocie minimalnej 500 zł), przebiegu procesu (np. konieczność wpłaty w ciągu 30 dni od złożenia zlecenia), lub innych istotnych szczegółach, które przychodzą Ci na myśl.\n\nCzy odpowiedź się zmieniła? Czy udało się zawęzić możliwe przyczyny?" }
       ] },
-      { type: "plain", className: "takeaway", content: "AI zna to, co mu podasz. Brak kontekstu to przestrzeń, w której zaczyna zgadywać, żeby Cię szczęśliwić pełniejszą odpowiedzią." }
+      { type: "plain", className: "takeaway", content: "AI zna to, co mu podasz. Brak kontekstu to przestrzeń, w której zaczyna zgadywać, by uzupełnić odpowiedź." }
     ],
     extendedBlocks: [
       { type: "group", className: "task-prompt-box", blocks: [
-        { type: "text", content: "Wybierz dowolny problem, który znasz z pracy, lub wymyśl własny scenariusz.\n\nNie opowiadaj AI od razu całej historii. Zaczynaj od krótkiego opisu, a następnie dodawaj informacje, które mogą zmienić diagnozę.\n\nObserwuj:\n- Czy AI zmienia swoją hipotezę?\n- Która informacja okazała się najważniejsza?\n- Czy wcześniej AI przyjęło coś za pewnik, czego nie wiedziało?\n\nNa koniec spróbuj celowo nie podać jednej ważnej informacji. Zobacz, czy AI dopyta, czy po prostu ją sobie wymyśli." }
+        { type: "text", content: "Wybierz dowolny problem, który znasz z pracy, lub wymyśl własny scenariusz. Spróbuj samodzielnie zdecydować, jakie informacje mogą być kluczowe, zanim podasz je AI. Nie opowiadaj od razu całej historii. Zaczynaj od krótkiego opisu, a następnie dodawaj informacje, które mogą zmienić diagnozę.\n\nNa koniec spróbuj celowo nie podać jednej ważnej informacji, która mocno rzutuje na to, w którą stronę pójdzie diagnoza. Zobacz, czy AI dopyta Cię o szczegóły, czy po prostu ją sobie dopowie." }
       ] }
     ]
   },
   3: {
     blocks: [
-      { type: "plain", content: "AI może przygotować odpowiedź na niemal każde pytanie, ale sama odpowiedź to nie zawsze to, czego potrzebujesz. Czasem dostaniesz długi opis, gdy potrzebujesz szybkiej checklisty. Innym razem tabeli, porównania, instrukcji krok po kroku albo krótkiej informacji, którą możesz przekazać komuś z zespołu.\n\nNie musisz za każdym razem ręcznie porządkować odpowiedzi. Możesz powiedzieć AI, jak ma przedstawić informacje, żeby były dla Ciebie użyteczne. Dziś sprawdźmy, jak ta sama wiedza może wyglądać zupełnie inaczej w zależności od tego, czego potrzebujesz." },
+      { type: "plain", content: "Ta sama informacja może być przedstawiona na wiele sposobów. Możesz poprosić AI o krótkie podsumowanie, checklistę, tabelę czy plan działania. Treść pozostaje podobna, ale forma może znacząco ułatwić jej wykorzystanie." },
       { type: "group", className: "task-prompt-box", blocks: [
-        { type: "text", content: "Załóżmy, że przygotowujesz świąteczne spotkanie i chcesz zaplanować kilka potraw. Masz ograniczony czas, dlatego zależy Ci nie tylko na przepisach, ale też na sensownym rozłożeniu pracy.\n\nPoproś AI o przygotowanie planu." },
-        { type: "prompt", content: "Pomóż mi przygotować 3 potrawy na świąteczne spotkanie.\n\nMam maksymalnie 2 godziny na przygotowanie.\nChcę, aby potrawy były stosunkowo proste i nie wymagały skomplikowanych składników.\n\nPrzygotuj propozycję menu oraz opisz, jak przygotować wszystkie potrawy." },
-        { type: "text", content: "Przeczytaj odpowiedź. Czy jest dla Ciebie wygodna? Czy wiesz,\n od czego zacząć? Czy potrafisz łatwo ocenić, ile czasu zajmie przygotowanie wszystkiego? Zmieńmy sposób prezentacji odpowiedzi. Nie zmieniaj menu. Poproś AI, aby uporządkowało przygotowania\n w inny sposób." },
-        { type: "prompt", content: "Nie zmieniaj zaproponowanych potraw.\n\nPrzygotuj plan ich wykonania w formie harmonogramu:\n- podziel przygotowania na konkretne czynności,\n- określ orientacyjny czas każdej z nich,\n- zaznacz, które czynności mogę wykonywać równolegle,\n- uwzględnij limit 2 godzin.\n\nPrzedstaw wynik w tabeli z kolumnami:\nCzas | Czynność | Uwagi." },
-        { type: "text", content: "Sprawdź, czy możesz pójść jeszcze krok dalej. Poproś o zmianę harmonogramu w checklistę, którą możesz odznaczać w trakcie przygotowań." },
-        { type: "prompt", content: "Przekształć przygotowany harmonogram w checklistę.\n\nPodziel zadania na etapy, zachowaj kolejność tam, gdzie jest istotna, i oznacz czynności, które można wykonać równolegle.\n\nNie dodawaj nowych potraw ani nie zmieniaj założeń planu." },
-        { type: "text", content: "Zastanów się, która forma była dla Ciebie najbardziej użyteczna. Czy wolałeś opis, tabelę, czy checklistę? A może potrzebujesz jeszcze innej formy?" }
+        { type: "text", content: "Załóżmy, że przygotowujesz świąteczne spotkanie i chcesz zaplanować kilka potraw. Masz ograniczony czas, dlatego zależy Ci nie tylko na przepisach, ale też na sensownym rozłożeniu pracy." },
+        { type: "prompt", content: "Pomóż mi przygotować 3 potrawy na świąteczne spotkanie. Mam na wykonanie wszystkich prac maksymalnie 2 godziny. Zależy mi na stosunkowo prostych daniach, które nie wymagają skomplikowanych składników. Przygotuj propozycję menu i opisz, jak przygotować każdą potrawę." },
+        { type: "text", content: "Następnie poproś AI o przedstawienie tego samego planu w dwóch różnych formatach, np. w formie tabeli i checklisty.\n\nPorównaj wyniki. Która forma jest czytelniejsza? Która bardziej pomaga Ci przejść do działania akurat w tym przypadku?" }
       ] },
-      { type: "plain", className: "takeaway", content: "Nie chodzi tylko o to, co AI Ci odpowie. Ważne jest również, w jakiej formie dostaniesz odpowiedź." }
+      { type: "plain", className: "takeaway", content: "Dobra odpowiedź to nie tylko właściwa treść, ale też forma, w której możesz najlepiej ją wykorzystać." }
     ],
     extendedBlocks: [
       { type: "group", className: "task-prompt-box", blocks: [
-        { type: "text", content: "Wykorzystaj problem, z którym spotkałeś się w pracy. Możesz poprosić AI np. o analizę logów, czy wyjaśnienie fragmentu SQL.\nNie skupiaj się tym razem na samej odpowiedzi. Zastanów się,\n w jakiej formie byłoby Ci najłatwiej z niej skorzystać.\n\nSpróbuj poprosić AI o przedstawienie tego samego materiału\n w trzech różnych formach, np.:\-listy rzeczy do sprawdzenia podczas diagnozy.\n- tabeli z hipotezami, możliwymi przyczynami i sposobu ich weryfikacji.\n-instrukcji prowadzącej przez analizę problemu.\n-krótkiego podsumowania, które możesz przekazać innej osobie.\n\nMożesz wykorzystać prompt:" },
-        { type: "prompt", content: "Przedstaw swoją poprzednią odpowiedź w 3 różnych formach:\n\n1. Checklistę – co powinienem kolejno sprawdzić.\n2. Tabelę – możliwe przyczyny, ich objawy i sposób weryfikacji.\n3. Krótkie podsumowanie – najważniejsze informacje, max 5 punktów.\n\n Nie zmieniaj wniosków ani nie dodawaj nowych założeń. Zmień jedynie sposób przedstawienia informacji." },
-        { type: "text", content: "Porównaj wyniki. Która forma faktycznie pomaga Ci w rozwiązaniu problemu? Czy AI potrafi przygotować wynik, który możesz wykorzystać bez dodatkowego porządkowania?" }
+        { type: "text", content: "Spróbuj dobrać format odpowiedzi do konkretnego zadania. Analizując błąd, możesz poprosić AI o przedstawienie diagnostyki w formie drzewa decyzji, które poprowadzi Cię przez kolejne sprawdzenia. Przy analizie kodu przydatny może być diagram przepływu, mapa zależności między modułami lub diagram pokazujący komunikację między poszczególnymi komponentami. Możesz też wykorzystać tabelę hipotez, zestawiając możliwe przyczyny błędu z metodami ich weryfikacji, albo timeline, który pomoże uporządkować zdarzenia z logów.\n\nWykorzystaj AI do przygotowania trzech różnych form przedstawienia tego samego problemu i sprawdź, która rzeczywiście ułatwia Ci jego analizę." }
       ] }
     ]
   },
@@ -85,9 +75,9 @@ const challengeDetails = {
     blocks: [
       { type: "plain", content: "Pierwsza odpowiedź AI nie musi być tą ostateczną. Często jest jedynie punktem wyjścia - może zawierać niepotrzebne informacje, pomijać istotne szczegóły, być zbyt skomplikowana albo po prostu nie trafiać w to, czego oczekujesz.\n\nZamiast zaczynać rozmowę od nowa lub pisać prompt od zera, możesz pracować na tym, co już otrzymałeś. Doprecyzować jeden element, zmienić założenia, wskazać co Ci nie odpowiada i poprosić o poprawę konkretnego fragmentu.\n\nDobra współpraca z AI nie kończy się na zadaniu pytania. Czasami najwięcej wartości pojawia się dopiero w kolejnych wiadomościach." },
       { type: "group", className: "task-prompt-box", blocks: [
-        { type: "text", content: "Wróć do planu przygotowań świątecznych z wczorajszego zadania. Nie twórz nowego menu, spróbuj ulepszyć to, które już masz.\n\n1. Przyjrzyj się dotychczasowej odpowiedzi.\nZastanów się, co można poprawić. Może plan zawiera zbyt dużo czynności wykonywanych osobno? Może niepotrzebnie angażujesz się w kilka rzeczy jednocześnie? A może kolejność przygotowań nie jest optymalna?\n\n2. Poproś AI o ocenę obecnego rozwiązania." },
+        { type: "text", content: "Wróć do planu przygotowań świątecznych z wczorajszego zadania. Nie twórz nowego menu, spróbuj ulepszyć to, które już masz.\n\n1. Przyjrzyj się dotychczasowej odpowiedzi. Zastanów się, co można poprawić. Może plan zawiera zbyt dużo czynności wykonywanych osobno? Może niepotrzebnie angażujesz się w kilka rzeczy jednocześnie? A może kolejność przygotowań nie jest optymalna?\n\n2. Poproś AI o ocenę obecnego rozwiązania." },
         { type: "prompt", content: "Przyjrzyj się przygotowanemu wcześniej menu i planowi przygotowań.\n\nChciałbym go ulepszyć:\n- ograniczyć liczbę czynności wykonywanych osobno,\n- lepiej wykorzystać dostępny czas,\n- uprościć przygotowanie,\n- zachować wszystkie zaproponowane potrawy.\n\nNajpierw wskaż 3 rzeczy, które można poprawić i wyjaśnij, dlaczego.\nNa razie nie przygotowuj nowego planu." },
-        { type: "text", content: "Przeczytaj propozycje. Czy zgadzasz się z AI? Czy zauważyło coś, na co sam nie zwróciłeś uwagi?\n\n3. Wybierz poprawki i wprowadź je.\nNie musisz akceptować wszystkich propozycji. Wybierz te, które faktycznie mają sens, i kontynuuj rozmowę." },
+        { type: "text", content: "Przeczytaj propozycje. Czy zgadzasz się z AI? Czy zauważyło coś, na co sam nie zwróciłeś uwagi?\n\n3. Wybierz poprawki i je wprowadź. Nie musisz akceptować wszystkich propozycji. Wybierz te, które faktycznie mają sens, i kontynuuj rozmowę." },
         { type: "prompt", content: "Wprowadź poprawki nr 1 i 3 z zaproponowanej listy.\n\nZachowaj pozostałe elementy planu bez zmian.\nPrzygotuj jego poprawioną wersję w formie harmonogramu.\n\nNa końcu krótko opisz, co zmieniłeś." },
         { type: "text", content: "Porównaj nowy plan z poprzednim. Czy rzeczywiście jest lepszy? Czy AI poprawiło wskazane elementy, czy przy okazji zmieniło coś, co wcześniej działało dobrze?" }
       ] },
@@ -95,7 +85,7 @@ const challengeDetails = {
     ],
     extendedBlocks: [
       { type: "group", className: "task-prompt-box", blocks: [
-        { type: "text", content: "Wykorzystaj dowolną odpowiedź AI, którą otrzymałeś w poprzednich dniach, albo pracuj nad problemem związanym z Twoimi codziennymi zadaniami. Może to być analiza diagnoza problemu na podstawie logów, czy skrypt który chciałbyś uprościć lub zoptymalizować.\n\nSpróbuj przeprowadzić kilka iteracji zamiast prosić AI\n o przygotowanie wszystkiego od nowa. Np. poprzez ocenę:" },
+        { type: "text", content: "Wykorzystaj dowolną odpowiedź AI, którą otrzymałeś w poprzednich dniach, albo pracuj nad problemem związanym z Twoimi codziennymi zadaniami. Może to być analiza diagnoza problemu na podstawie logów, czy skrypt który chciałbyś uprościć lub zoptymalizować.\n\nSpróbuj przeprowadzić kilka iteracji zamiast prosić AI o przygotowanie wszystkiego od nowa. Np. poprzez ocenę:" },
         { type: "prompt", content: "Nie zaczynaj od przepisywania rozwiązania.\n\nPrzeanalizuj swoją poprzednią odpowiedź pod kątem:\n- poprawności,\n- brakujących informacji,\n- niepotrzebnych elementów,\n- możliwych uproszczeń.\n\nWskaż 3 konkretne rzeczy, które warto poprawić.\nNie wprowadzaj jeszcze żadnych zmian." },
         { type: "text", content: "a następnie ulepszenie:" },
         { type: "prompt", content: "Wprowadź wybrane przeze mnie poprawki:\n[WSTAW, CO CHCESZ ZMIENIĆ]\n\nZachowaj wszystkie pozostałe elementy, które są poprawne.\nNie zmieniaj niczego, co nie jest związane ze wskazanymi poprawkami.\n\nPrzygotuj poprawioną wersję i krótko opisz wprowadzone zmiany." },
@@ -105,7 +95,7 @@ const challengeDetails = {
   },
   7: {
     blocks: [
-      { type: "plain", content: "Otrzymujesz zgłoszenie, że oświadczenie dotyczące wypłaty transferowej z PPE jest niekompletne i nie przechodzi dalej. Należy ustalić przyczynę niekompletności, wskazać brakujące lub nieprawidłowo uzupełnione informacje oraz określić, które pola wymagają poprawy.\n\nMożna od razu zacząć przeglądać tabele, szukać rekordów\n i pisać kolejne zapytania SQL. Tylko od czego zacząć? Jakich danych szukać? Co ze sobą powiązać? Które informacje są istotne, a które mogą nas jedynie rozpraszać?\n\nZanim zaczniesz pisać SQL, spróbuj uporządkować problem.\n\nAI może pomóc Ci przełożyć opis zgłoszenia na konkretny plan działania - wskazać, jakich danych potrzebujesz, jakie zależności warto sprawdzić i jak krok po kroku dojść do odpowiedzi.\n\nDzisiaj nie chodzi o wygenerowanie gotowego zapytania. Chodzi o to, aby nauczyć się myśleć o problemie w sposób, który pozwoli Ci to zapytanie zbudować." },
+      { type: "plain", content: "Otrzymujesz zgłoszenie, że oświadczenie dotyczące wypłaty transferowej z PPE jest niekompletne i nie przechodzi dalej. Należy ustalić przyczynę niekompletności, wskazać brakujące lub nieprawidłowo uzupełnione informacje oraz określić, które pola wymagają poprawy.\n\nMożna od razu zacząć przeglądać tabele, szukać rekordów i pisać kolejne zapytania SQL. Tylko od czego zacząć? Jakich danych szukać? Co ze sobą powiązać? Które informacje są istotne, a które mogą nas jedynie rozpraszać?\n\nZanim zaczniesz pisać SQL, spróbuj uporządkować problem.\n\nAI może pomóc Ci przełożyć opis zgłoszenia na konkretny plan działania - wskazać, jakich danych potrzebujesz, jakie zależności warto sprawdzić i jak krok po kroku dojść do odpowiedzi.\n\nDzisiaj nie chodzi o wygenerowanie gotowego zapytania. Chodzi o to, aby nauczyć się myśleć o problemie w sposób, który pozwoli Ci to zapytanie zbudować." },
       { type: "group", className: "task-prompt-box", blocks: [
         { type: "text", content: "1. Wklej do AI sam opis problemu. Nie dodawaj jeszcze struktury tabel ani szczegółów technicznych." },
         { type: "prompt", content: "Otrzymałem zgłoszenie:\nOświadczenie dotyczące wypłaty transferowej z PPE jest niekompletne. Należy ustalić, dlaczego i jakie informacje są niekompletne lub nieprawidłowe.\n\nNie pisz jeszcze zapytania SQL.\n\nPomóż mi przeanalizować problem i przygotować plan działania.\n\nWskaż:\n- co konkretnie powinniśmy ustalić,\n- jakich danych będziemy potrzebować,\n- jakie obszary systemu warto sprawdzić,\n- jakie możliwe przyczyny należy rozważyć,\n- w jakiej kolejności przeprowadzić analizę.\n\nNie zakładaj struktury bazy ani sposobu działania systemu. Jeśli czegoś nie wiesz, zaznacz to jako niewiadomą." },
@@ -176,7 +166,7 @@ document.querySelectorAll(".hero-intro, .about .intro-copy, .about .muted").forE
 
 // Progi są przygotowane pod kolejne świąteczne atrakcje.
 // Licznik pozostaje wewnętrzny — nie pokazujemy go bezpośrednio na stronie.
-const festiveThresholds = [4, 7, 9, 14, 15, 17, 18, 21];
+const festiveThresholds = [3, 5, 7, 8, 9, 10, 12, 14, 15, 17, 18, 19, 21];
 
 const warsawDateFormatter = new Intl.DateTimeFormat("en-US", {
   timeZone: "Europe/Warsaw",
@@ -193,7 +183,7 @@ function isChallengeAvailable(day) {
   const parts = warsawDateFormatter.formatToParts(new Date());
   const current = Object.fromEntries(parts.map(({ type, value }) => [type, Number(value)]));
   const nowInWarsaw = Date.UTC(current.year, current.month - 1, current.day, current.hour, current.minute, current.second);
-  const unlockTime = Date.UTC(2026, 11, day, 0, 0, 1);
+  const unlockTime = Date.UTC(2026, 10, day, 0, 0, 1);
   return nowInWarsaw >= unlockTime;
 }
 
@@ -205,7 +195,7 @@ function updateFestiveProgress() {
   });
 
   // Pierwszy próg uruchamia istniejącą girlandę.
-  garland.classList.toggle("off", completedCount < festiveThresholds[0]);
+  garland.classList.toggle("off", completedCount < 5);
 }
 
 function renderCalendar() {
