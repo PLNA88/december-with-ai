@@ -75,41 +75,68 @@ const challengeDetails = {
     blocks: [
       { type: "plain", content: "Pierwsza odpowiedź AI nie musi być tą ostateczną. Często jest jedynie punktem wyjścia - może zawierać niepotrzebne informacje, pomijać istotne szczegóły, być zbyt skomplikowana albo po prostu nie trafiać w to, czego oczekujesz.\n\nZamiast zaczynać rozmowę od nowa lub pisać prompt od zera, możesz pracować na tym, co już otrzymałeś. Doprecyzować jeden element, zmienić założenia, wskazać co Ci nie odpowiada i poprosić o poprawę konkretnego fragmentu.\n\nDobra współpraca z AI nie kończy się na zadaniu pytania. Czasami najwięcej wartości pojawia się dopiero w kolejnych wiadomościach." },
       { type: "group", className: "task-prompt-box", blocks: [
-        { type: "text", content: "Wróć do planu przygotowań świątecznych z wczorajszego zadania. Nie twórz nowego menu, spróbuj ulepszyć to, które już masz.\n\n1. Przyjrzyj się dotychczasowej odpowiedzi. Zastanów się, co można poprawić. Może plan zawiera zbyt dużo czynności wykonywanych osobno? Może niepotrzebnie angażujesz się w kilka rzeczy jednocześnie? A może kolejność przygotowań nie jest optymalna?\n\n2. Poproś AI o ocenę obecnego rozwiązania." },
-        { type: "prompt", content: "Przyjrzyj się przygotowanemu wcześniej menu i planowi przygotowań.\n\nChciałbym go ulepszyć:\n- ograniczyć liczbę czynności wykonywanych osobno,\n- lepiej wykorzystać dostępny czas,\n- uprościć przygotowanie,\n- zachować wszystkie zaproponowane potrawy.\n\nNajpierw wskaż 3 rzeczy, które można poprawić i wyjaśnij, dlaczego.\nNa razie nie przygotowuj nowego planu." },
-        { type: "text", content: "Przeczytaj propozycje. Czy zgadzasz się z AI? Czy zauważyło coś, na co sam nie zwróciłeś uwagi?\n\n3. Wybierz poprawki i je wprowadź. Nie musisz akceptować wszystkich propozycji. Wybierz te, które faktycznie mają sens, i kontynuuj rozmowę." },
-        { type: "prompt", content: "Wprowadź poprawki nr 1 i 3 z zaproponowanej listy.\n\nZachowaj pozostałe elementy planu bez zmian.\nPrzygotuj jego poprawioną wersję w formie harmonogramu.\n\nNa końcu krótko opisz, co zmieniłeś." },
-        { type: "text", content: "Porównaj nowy plan z poprzednim. Czy rzeczywiście jest lepszy? Czy AI poprawiło wskazane elementy, czy przy okazji zmieniło coś, co wcześniej działało dobrze?" }
+        { type: "text", content: "Wróć do jednej z odpowiedzi, które otrzymałeś wcześniej - podczas naszych zadań lub w swojej codziennej rozmowie z AI. Zastanów się, co można w niej poprawić. Czy jest zbyt długa, mało konkretna, pomija ważny szczegół, a może nie do końca odpowiada temu, czego potrzebujesz?\n\nPoproś AI o zmianę jednego konkretnego elementu np.:" },
+        { type: "prompt", content: "Skróć odpowiedź, ale zachowaj najważniejsze informacje." },
+        { type: "prompt", content: "Rozwiń punkt 3, podając konkretny przykład." },
+        { type: "prompt", content: "Uwzględnij dodatkowy warunek, o którym wcześniej nie wspomniałem." },
+        { type: "prompt", content: "Zmień proponowane rozwiązanie, tak aby nie wymagało ingerencji w inne elementy systemu." },
+        { type: "text", content: "Porównaj obie odpowiedzi. Czy zmiana rzeczywiście poprawiła wynik? Czy AI skupiło się na tym, o co prosiłeś, nie zmieniając przy okazji pozostałych elementów?\n Jeśli efekt nadal nie jest satysfakcjonujący, spróbuj doprecyzować polecenie i ponownie poprawić odpowiedź." }
       ] },
       { type: "plain", className: "takeaway", content: "Nie musisz zaczynać od nowa. Dopracowuj, kwestionuj i poprawiaj - najlepsze rozwiązanie często powstaje dopiero w kolejnych iteracjach." }
     ],
     extendedBlocks: [
       { type: "group", className: "task-prompt-box", blocks: [
-        { type: "text", content: "Wykorzystaj dowolną odpowiedź AI, którą otrzymałeś w poprzednich dniach, albo pracuj nad problemem związanym z Twoimi codziennymi zadaniami. Może to być analiza diagnoza problemu na podstawie logów, czy skrypt który chciałbyś uprościć lub zoptymalizować.\n\nSpróbuj przeprowadzić kilka iteracji zamiast prosić AI o przygotowanie wszystkiego od nowa. Np. poprzez ocenę:" },
-        { type: "prompt", content: "Nie zaczynaj od przepisywania rozwiązania.\n\nPrzeanalizuj swoją poprzednią odpowiedź pod kątem:\n- poprawności,\n- brakujących informacji,\n- niepotrzebnych elementów,\n- możliwych uproszczeń.\n\nWskaż 3 konkretne rzeczy, które warto poprawić.\nNie wprowadzaj jeszcze żadnych zmian." },
-        { type: "text", content: "a następnie ulepszenie:" },
-        { type: "prompt", content: "Wprowadź wybrane przeze mnie poprawki:\n[WSTAW, CO CHCESZ ZMIENIĆ]\n\nZachowaj wszystkie pozostałe elementy, które są poprawne.\nNie zmieniaj niczego, co nie jest związane ze wskazanymi poprawkami.\n\nPrzygotuj poprawioną wersję i krótko opisz wprowadzone zmiany." },
-        { type: "text", content: "Jeśli pracujesz nad kodem, nie ograniczaj się do zaakceptowania gotowej poprawki. Sprawdź, co się zmieniło, dlaczego AI zaproponowało takie rozwiązanie i czy nie wpłynęło ono na pozostałe elementy. W przypadku skryptów lub zapytań SQL testuj rozwiązanie na bezpiecznych danych i nie uruchamiaj zmian bez wcześniejszej weryfikacji." }
+        { type: "text", content: "Spróbuj zmienić kierunek odpowiedzi AI, nie tracąc przy tym elementów, które już dobrze się sprawdzają. W kolejnych wiadomościach wprowadzaj nowe wymagania, zmieniaj priorytety lub narzucaj ograniczenia. Spróbuj też cofnąć jedną z wcześniejszych zmian albo połączyć kilka różnych oczekiwań.\n\nCzy uda Ci się doprowadzić do rezultatu, który znacząco różni się od początkowego, ale nadal spełnia wszystkie ustalone wymagania?" }
       ] }
     ]
   },
   7: {
     blocks: [
-      { type: "plain", content: "Otrzymujesz zgłoszenie, że oświadczenie dotyczące wypłaty transferowej z PPE jest niekompletne i nie przechodzi dalej. Należy ustalić przyczynę niekompletności, wskazać brakujące lub nieprawidłowo uzupełnione informacje oraz określić, które pola wymagają poprawy.\n\nMożna od razu zacząć przeglądać tabele, szukać rekordów i pisać kolejne zapytania SQL. Tylko od czego zacząć? Jakich danych szukać? Co ze sobą powiązać? Które informacje są istotne, a które mogą nas jedynie rozpraszać?\n\nZanim zaczniesz pisać SQL, spróbuj uporządkować problem.\n\nAI może pomóc Ci przełożyć opis zgłoszenia na konkretny plan działania - wskazać, jakich danych potrzebujesz, jakie zależności warto sprawdzić i jak krok po kroku dojść do odpowiedzi.\n\nDzisiaj nie chodzi o wygenerowanie gotowego zapytania. Chodzi o to, aby nauczyć się myśleć o problemie w sposób, który pozwoli Ci to zapytanie zbudować." },
+      { type: "plain", content: "Zanim napiszemy zapytanie, musimy wiedzieć, czego właściwie szukamy. Opis problemu nie zawsze od razu przekłada się na konkretne warunki, które można sprawdzić w danych. AI może pomóc uporządkować wymagania i przełożyć je na logiczne kroki, zanim przejdziemy do kodu." },
       { type: "group", className: "task-prompt-box", blocks: [
-        { type: "text", content: "1. Wklej do AI sam opis problemu. Nie dodawaj jeszcze struktury tabel ani szczegółów technicznych." },
-        { type: "prompt", content: "Otrzymałem zgłoszenie:\nOświadczenie dotyczące wypłaty transferowej z PPE jest niekompletne. Należy ustalić, dlaczego i jakie informacje są niekompletne lub nieprawidłowe.\n\nNie pisz jeszcze zapytania SQL.\n\nPomóż mi przeanalizować problem i przygotować plan działania.\n\nWskaż:\n- co konkretnie powinniśmy ustalić,\n- jakich danych będziemy potrzebować,\n- jakie obszary systemu warto sprawdzić,\n- jakie możliwe przyczyny należy rozważyć,\n- w jakiej kolejności przeprowadzić analizę.\n\nNie zakładaj struktury bazy ani sposobu działania systemu. Jeśli czegoś nie wiesz, zaznacz to jako niewiadomą." },
-        { type: "text", content: "Czy zaproponowało sensowny kierunek? Czy uwzględniło coś, na co sam byś nie wpadł? Czy może założyło sposób działania systemu, którego w rzeczywistości nie zna?\n\n2. Masz już wstępny plan. Teraz spróbuj uporządkować go tak, aby poszczególne punkty można było przełożyć na zapytanie SQL.\n\nNie pozwól AI od razu pisać kodu. Najpierw niech przygotuje logiczną strukturę analizy." },
-        { type: "prompt", content: "Na podstawie opisu problemu przygotuj plan analizy danych, który pozwoli ustalić, dlaczego oświadczenie dotyczące wypłaty transferowej z PPE zostało uznane za niekompletne.\n\nChcemy ustalić:\n- jakie pola oświadczenia są wymagane,\n- które z nich zostały uzupełnione,\n- czy występują pola brakujące,\n- czy jakieś dane zostały uzupełnione nieprawidłowo,\n- co decyduje o uznaniu oświadczenia za kompletne lub niekompletne.\n\nNie pisz jeszcze SQL.\n\nPodziel analizę na etapy. Przy każdym etapie wskaż:\n- co sprawdzamy,\n- jakich danych potrzebujemy,\n- czego możemy się dowiedzieć z wyniku.\n\nNie zakładaj, jak działa walidacja w naszym systemie. Jeśli nie znasz reguł lub struktury danych, wskaż, jakich informacji potrzebujesz." },
-        { type: "text", content: "Zwróć uwagę, czy AI potrafi rozbić problem na mniejsze, logiczne kroki, zamiast proponować jedno wielkie zapytanie, które ma sprawdzić wszystko jednocześnie.\n\n3. Jeśli przygotowany plan ma sens, przejdź do kolejnego etapu. Poproś AI o przykładowe zapytanie, które będzie realizować zaproponowaną logikę." },
-        { type: "prompt", content: "Na podstawie zaakceptowanego planu przygotuj przykładowe zapytanie SQL.\n\nNie znasz rzeczywistej struktury mojej bazy, dlatego:\n- użyj przykładowych nazw tabel i kolumn,\n- zaznacz wyraźnie wszystkie przyjęte założenia,\n- nie wymyślaj reguł biznesowych, których nie podałem.\n\nPodziel zapytanie na logiczne sekcje.\nWyjaśnij, za co odpowiada każda z nich i w jaki sposób realizuje wcześniej ustalony plan.\n\nZależy mi na czytelnym zapytaniu, które będę mógł później dostosować do rzeczywistej struktury bazy." },
-        { type: "text", content: "Nie musisz teraz tworzyć działającego zapytania dla swojej bazy. Spróbuj zrozumieć, jak AI przełożyło plan na SQL\n i czy potrafisz powiązać poszczególne fragmenty kodu\n z etapami analizy." }
+        { type: "text", content: "Pojawiło się zgłoszenie: 'Otrzymaliśmy oświadczenie dotyczące wypłaty transferowej z PPE, ale nie możemy go zrealizować. Chcemy wiedzieć, czy plik zawiera wszystkie informacje wymagane do obsługi.'\n\nPoproś AI, aby pomogło Ci ustalić, jak podejść do takiego problemu:" },
+        { type: "prompt", content: "Otrzymaliśmy oświadczenie dotyczące wypłaty transferowej z PPE, ale nie możemy zrealizować dyspozycji. Chcemy ustalić, czy dokument zawiera wszystkie informacje wymagane do obsługi procesu.\n\nPomóż mi zaplanować analizę danych, która pozwoli zidentyfikować takie przypadki. Rozpisz krok po kroku, jak podejść do problemu, na co zwrócić uwagę i jakich danych będziemy potrzebować." },
+        { type: "text", content: "Kiedy logika będzie już jasna, poproś AI o przygotowanie np. przykładowego zapytania SQL na podstawie przyjętych założeń." }
       ] },
-      { type: "plain", className: "takeaway", content: "Zanim zapytasz bazę o odpowiedź, najpierw zrozum, czego właściwie chcesz się dowiedzieć." }
+      { type: "plain", className: "takeaway", content: "Zrozumienie problemu i ustalenie, jakich danych potrzebujesz, to pierwszy krok do znalezienia właściwego rozwiązania." }
     ],
     extendedBlocks: [
       { type: "group", className: "task-prompt-box", blocks: [
-        { type: "text", content: "Teraz spróbuj zrobić to samo, ale na problemie, który rzeczywiście znasz.\n\nWybierz dowolne zgłoszenie lub przypadek z pracy, w którym musiałeś szukać danych w bazie, aby ustalić przyczynę problemu. Może to być nieprawidłowa wartość wyliczana przez moduł, czy operacja, która nie została wykonana tak, jak oczekiwano.\n\nSpróbuj przejść cały proces samodzielnie, wykorzystując AI jako wsparcie:\n\n1. Opisz problem własnymi słowami.\n2. Poproś AI o przygotowanie planu analizy.\n3. Uzupełnij kontekst, jeśli AI czegoś nie wie.\n4. Podziel analizę na etapy.\n5. Dopiero na końcu poproś o SQL.\n\nMożesz stopniowo dodawać do rozmowy strukturę tabel\n i obserwować, jak zmienia się plan AI." }
+        { type: "text", content: "Teraz spróbuj zrobić to samo, ale na problemie, który rzeczywiście znasz. Wybierz dowolne zgłoszenie lub przypadek z pracy, w którym np. należało ustalić przyczynę nieprawidłowej wartości wyliczonej przez moduł lub operacji, która nie została wykonana zgodnie z oczekiwaniami.\n\nSpróbuj przejść cały proces samodzielnie, wykorzystując AI jako wsparcie:\n\n1. Opisz problem własnymi słowami.\n2. Poproś AI o przygotowanie planu analizy.\n3. Uzupełnij kontekst, jeśli AI czegoś nie wie.\n4. Podziel analizę na etapy i przechodź przez nie kolejno.\n\nMożesz stopniowo dodawać do rozmowy informacje o modułach, kodach lub działaniu procesu i obserwować, jak zmienia się plan analizy AI." }
+      ] }
+    ]
+  },
+  8: {
+    blocks: [
+      { type: "plain", content: "AI potrafi szybko wskazać błędy np. w zapytaniu SQL, ale sama poprawka nie zawsze oznacza, że rozumiesz przyczynę problemu. Warto najpierw ustalić, co zapytanie faktycznie robi, dlaczego zwraca nieoczekiwane wyniki i jak potwierdzić diagnozę." },
+      { type: "group", className: "task-prompt-box", blocks: [
+        { type: "text", content: "Przeanalizuj poniższą tabelę oraz zapytanie SQL. Chcemy znaleźć wszystkie zamówienia zrealizowane, których wartość przekracza 100 zł, ale otrzymane wyniki nie odpowiadają naszym oczekiwaniom.\n\nTabela ORDERS:" },
+        { type: "table", headers: ["ORDER_ID", "CUSTOMER_ID", "AMOUNT", "STATUS"], rows: [
+          ["101", "573945", "250 zł", "Completed"],
+          ["102", "203456", "80 zł", "Completed"],
+          ["103", "583745", "150 zł", "Completed"],
+          ["104", "984565", "320 zł", "Completed"],
+          ["105", "223453", "120 zł", "Pending"],
+          ["106", "583745", "90 zł", "Completed"]
+        ] },
+        { type: "code", content: "SELECT\n    ORDER_ID,\n    CUSTOMER_ID,\n    AMOUNT,\n    STATUS\nFROM\n    ORDERS\nWHERE\n    AMOUNT > 100\n    AND CUSTOMER_ID = 583745;" },
+        { type: "text", content: "Otrzymany wynik:" },
+        { type: "table", headers: ["ORDER_ID", "CUSTOMER_ID", "AMOUNT", "STATUS"], rows: [
+          ["103", "583745", "150 zł", "Completed"]
+        ] },
+        { type: "text", content: "Poproś AI o analizę zapytania. Niech wyjaśni, co ono robi, dlaczego otrzymany wynik może być nieprawidłowy i jak zweryfikować przyczynę. Dopiero na końcu poproś o propozycję poprawki.\n\nPorównaj otrzymaną diagnozę z własnymi obserwacjami." }
+      ] }
+    ],
+    extendedBlocks: [
+      { type: "group", className: "task-prompt-box", blocks: [
+        { type: "text", content: "Tym razem otrzymujesz nieco więcej informacji. Problem dotyczy zamówień oraz powiązanych z nimi płatności. Dane pochodzą z dwóch tabel, a wyniki analizy nie do końca zgadzają się z tym, czego się spodziewamy.\n\nTabela PAYMENTS:" },
+        { type: "table", headers: ["PAYMENT_ID", "CUSTOMER_ID", "AMOUNT", "PAYMENT_STATUS"], rows: [
+          ["501", "573945", "250 zł", "Paid"],
+          ["502", "573945", "80 zł", "Failed"],
+          ["503", "203456", "150 zł", "Paid"],
+          ["504", "583745", "320 zł", "Pending"]
+        ] },
+        { type: "text", content: "Przygotowano zapytanie, które miało pomóc zweryfikować status płatności dla poszczególnych zamówień. Otrzymane wyniki sugerują jednak, że wszystkie zamówienia zostały opłacone.\n\nTwoim zadaniem jest ustalić, czy rzeczywiście możemy wyciągnąć taki wniosek.\n\nWykorzystaj AI do przeprowadzenia analizy. Nie wskazuj od razu, co Twoim zdaniem jest nieprawidłowe. Przedstaw dostępne dane i poproś o:\n- analizę możliwych przyczyn rozbieżności,\n- wskazanie informacji, których brakuje do potwierdzenia diagnozy,\n- zaplanowanie kolejnych kroków weryfikacji,\n- określenie, jakie dodatkowe dane lub testy pozwolą odróżnić poszczególne hipotezy.\n\nStopniowo uzupełniaj kontekst i obserwuj, czy AI potrafi zmienić kierunek analizy, gdy pojawiają się nowe informacje. Na koniec poproś o podsumowanie ustaleń oraz propozycję rozwiązania." }
       ] }
     ]
   }
@@ -166,7 +193,7 @@ document.querySelectorAll(".hero-intro, .about .intro-copy, .about .muted").forE
 
 // Progi są przygotowane pod kolejne świąteczne atrakcje.
 // Licznik pozostaje wewnętrzny — nie pokazujemy go bezpośrednio na stronie.
-const festiveThresholds = [3, 5, 7, 8, 9, 10, 12, 14, 15, 17, 18, 19, 21];
+const festiveThresholds = [3, 7, 12, 14, 15, 16, 17, 21];
 
 const warsawDateFormatter = new Intl.DateTimeFormat("en-US", {
   timeZone: "Europe/Warsaw",
@@ -179,7 +206,13 @@ const warsawDateFormatter = new Intl.DateTimeFormat("en-US", {
   hourCycle: "h23"
 });
 
+// Lokalny podgląd pozwala testować wszystkie przygotowane okienka.
+// Na produkcji dostępność nadal wynika wyłącznie z daty odblokowania.
+const isLocalPreview = location.protocol === "file:" || ["localhost", "127.0.0.1", "::1"].includes(location.hostname);
+
 function isChallengeAvailable(day) {
+  if (isLocalPreview) return true;
+
   const parts = warsawDateFormatter.formatToParts(new Date());
   const current = Object.fromEntries(parts.map(({ type, value }) => [type, Number(value)]));
   const nowInWarsaw = Date.UTC(current.year, current.month - 1, current.day, current.hour, current.minute, current.second);
@@ -192,6 +225,15 @@ function updateFestiveProgress() {
 
   festiveThresholds.forEach((threshold) => {
     document.body.classList.toggle(`festive-${threshold}`, completedCount >= threshold);
+  });
+
+  document.querySelectorAll(".pixel-tree-bottom").forEach((tree) => {
+    tree.style.opacity = completedCount >= 13 ? "1" : "0";
+    tree.style.display = completedCount >= 13 ? "block" : "none";
+  });
+  document.querySelectorAll(".gifts-top-extra").forEach((gifts) => {
+    gifts.style.opacity = completedCount >= 16 ? "1" : "0";
+    gifts.style.display = completedCount >= 16 ? "block" : "none";
   });
 
   // Pierwszy próg uruchamia istniejącą girlandę.
@@ -271,7 +313,43 @@ function renderBlocks(blocks, container) {
   });
 }
 
-function appendBlock(container, { type, content }) {
+function appendBlock(container, { type, content, headers, rows }) {
+  if (type === "table") {
+    const table = document.createElement("table");
+    table.className = "data-table";
+    const head = document.createElement("thead");
+    const headerRow = document.createElement("tr");
+    headers.forEach((header) => {
+      const cell = document.createElement("th");
+      cell.textContent = header;
+      headerRow.appendChild(cell);
+    });
+    head.appendChild(headerRow);
+    table.appendChild(head);
+
+    const body = document.createElement("tbody");
+    rows.forEach((row) => {
+      const tableRow = document.createElement("tr");
+      row.forEach((value) => {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        tableRow.appendChild(cell);
+      });
+      body.appendChild(tableRow);
+    });
+    table.appendChild(body);
+    container.appendChild(table);
+    return;
+  }
+
+  if (type === "code") {
+    const element = document.createElement("pre");
+    element.className = "code-block";
+    element.textContent = content;
+    container.appendChild(element);
+    return;
+  }
+
   if (type === "prompt") {
     const entry = document.createElement("div");
     entry.className = "prompt-entry";
