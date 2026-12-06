@@ -3,7 +3,7 @@ const challenges = [
   { day: 2, title: "CONTEXT IS KING" },
   { day: 3, title: "CONTROL THE OUTPUT" },
   { day: 4, title: "DON'T STOP AT THE FIRST ANSWER" },
-  { day: 7, title: "SQL TRANSLATOR" },
+  { day: 7, title: "PROBLEM SOLVER" },
   { day: 8, title: "QUERY DETECTIVE" },
   { day: 9, title: "THE JOIN TRAP" },
   { day: 10, title: "SQL CODE REVIEW" },
@@ -94,9 +94,9 @@ const challengeDetails = {
     blocks: [
       { type: "plain", content: "Zanim napiszemy zapytanie, musimy wiedzieć, czego właściwie szukamy. Opis problemu nie zawsze od razu przekłada się na konkretne warunki, które można sprawdzić w danych. AI może pomóc uporządkować wymagania i przełożyć je na logiczne kroki, zanim przejdziemy do kodu." },
       { type: "group", className: "task-prompt-box", blocks: [
-        { type: "text", content: "Pojawiło się zgłoszenie: 'Otrzymaliśmy oświadczenie dotyczące wypłaty transferowej z PPE, ale nie możemy go zrealizować. Chcemy wiedzieć, czy plik zawiera wszystkie informacje wymagane do obsługi.'\n\nPoproś AI, aby pomogło Ci ustalić, jak podejść do takiego problemu:" },
+        { type: "text", content: "Pojawiło się zgłoszenie: 'Otrzymaliśmy oświadczenie dotyczące wypłaty transferowej z PPE, ale nie możemy go zrealizować. Chcemy wiedzieć, czy oświadczenie z pliku zawiera wszystkie informacje wymagane do obsługi.'\n\nPoproś AI, aby pomogło Ci ustalić, jak podejść do takiego problemu:" },
         { type: "prompt", content: "Otrzymaliśmy oświadczenie dotyczące wypłaty transferowej z PPE, ale nie możemy zrealizować dyspozycji. Chcemy ustalić, czy dokument zawiera wszystkie informacje wymagane do obsługi procesu.\n\nPomóż mi zaplanować analizę danych, która pozwoli zidentyfikować takie przypadki. Rozpisz krok po kroku, jak podejść do problemu, na co zwrócić uwagę i jakich danych będziemy potrzebować." },
-        { type: "text", content: "Kiedy logika będzie już jasna, poproś AI o przygotowanie np. przykładowego zapytania SQL na podstawie przyjętych założeń." }
+        { type: "text", content: "Kiedy logika będzie już jasna, poproś AI o przygotowanie np. wstępnego zapytania SQL na podstawie przyjętych założeń." }
       ] },
       { type: "plain", className: "takeaway", content: "Zrozumienie problemu i ustalenie, jakich danych potrzebujesz, to pierwszy krok do znalezienia właściwego rozwiązania." }
     ],
@@ -108,9 +108,9 @@ const challengeDetails = {
   },
   8: {
     blocks: [
-      { type: "plain", content: "AI potrafi szybko wskazać błędy np. w zapytaniu SQL, ale sama poprawka nie zawsze oznacza, że rozumiesz przyczynę problemu. Warto najpierw ustalić, co zapytanie faktycznie robi, dlaczego zwraca nieoczekiwane wyniki i jak potwierdzić diagnozę." },
+      { type: "plain", content: "AI potrafi szybko wskazać błędy, np. w zapytaniu SQL, ale znalezienie poprawki to nie wszystko. Warto najpierw zrozumieć, co kod faktycznie robi, skąd biorą się nieoczekiwane wyniki i jak zweryfikować przyczynę problemu." },
       { type: "group", className: "task-prompt-box", blocks: [
-        { type: "text", content: "Przeanalizuj poniższą tabelę oraz zapytanie SQL. Chcemy znaleźć wszystkie zamówienia zrealizowane, których wartość przekracza 100 zł, ale otrzymane wyniki nie odpowiadają naszym oczekiwaniom.\n\nTabela ORDERS:" },
+        { type: "text", content: "Przeanalizuj poniższą tabelę oraz zapytanie SQL. Chcemy znaleźć wszystkie zrealizowane zamówienia, których wartość przekracza 100 zł, ale otrzymane wyniki nie odpowiadają naszym oczekiwaniom.\n\nTabela ORDERS:" },
         { type: "table", headers: ["ORDER_ID", "CUSTOMER_ID", "AMOUNT", "STATUS"], rows: [
           ["101", "573945", "250 zł", "Completed"],
           ["102", "203456", "80 zł", "Completed"],
