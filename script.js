@@ -5,21 +5,21 @@ const challenges = [
   { day: 4, title: "DON'T STOP AT THE FIRST ANSWER" },
   { day: 7, title: "PROBLEM SOLVER" },
   { day: 8, title: "QUERY DETECTIVE" },
-  { day: 9, title: "THE JOIN TRAP" },
-  { day: 10, title: "SQL CODE REVIEW" },
-  { day: 11, title: "THINK BEFORE YOU UPDATE" },
-  { day: 14, title: "FIND THE STORY" },
-  { day: 15, title: "ANOMALY HUNTER" },
-  { day: 16, title: "FOLLOW THE DATA" },
-  { day: 17, title: "HYPOTHESIS LAB" },
-  { day: 18, title: "FACTS VS. FICTION" },
-  { day: 21, title: "PYTHON WITHOUT FEAR" },
-  { day: 22, title: "FILE INTELLIGENCE" },
-  { day: 23, title: "CLEAN IT UP" },
-  { day: 28, title: "FIND IT" },
-  { day: 29, title: "BUILD IT" },
-  { day: 30, title: "TEST IT" },
-  { day: 31, title: "SHOW IT" }
+  { day: 9, title: "CONNECT THE DOTS" },
+  { day: 10, title: "CODE REVIEW" },
+  { day: 11, title: "UNDER PRESSURE" },
+  { day: 14, title: "???" },
+  { day: 15, title: "???" },
+  { day: 16, title: "???" },
+  { day: 17, title: "???" },
+  { day: 18, title: "???" },
+  { day: 21, title: "???" },
+  { day: 22, title: "???" },
+  { day: 23, title: "???" },
+  { day: 28, title: "???" },
+  { day: 29, title: "???" },
+  { day: 30, title: "???" },
+  { day: 31, title: "???" }
 ];
 
 const challengeDetails = {
@@ -32,7 +32,7 @@ const challengeDetails = {
         { type: "text", content: "Przeczytaj odpowiedź. A następnie spróbuj w nowym czacie trochę konkretniej pokierować AI:" },
         { type: "prompt", content: "Pomóż mi znaleźć prezent dla współpracownika.\n\nBudżet: maksymalnie 50 zł.\nOsoba: [krótki opis zainteresowań lub tego, co o niej wiem].\nChcę uniknąć typowych, nudnych prezentów.\nPodaj 5 propozycji, do każdej dopisz dlaczego może być trafiona i dla kogo raczej się nie sprawdzi.\n\nNie proponuj prezentów przekraczających budżet." },
         { type: "text", content: "Czy odpowiedź zmieniła się na lepsze? Czy propozycje są bardziej trafione? Czy AI przestało zgadywać, a zaczęło uwzględniać Twoje potrzeby?" }
-      ] }
+      ] },
     ],
     extendedBlocks: [
       { type: "group", className: "task-prompt-box", blocks: [
@@ -125,7 +125,8 @@ const challengeDetails = {
           ["103", "583745", "150 zł", "Completed"]
         ] },
         { type: "text", content: "Poproś AI o analizę zapytania. Niech wyjaśni, co ono robi, dlaczego otrzymany wynik może być nieprawidłowy i jak zweryfikować przyczynę. Dopiero na końcu poproś o propozycję poprawki.\n\nPorównaj otrzymaną diagnozę z własnymi obserwacjami." }
-      ] }
+      ] },
+      { type: "plain", className: "takeaway", content: "Nie każda prawdopodobna odpowiedź jest poprawna. Dobra analiza wymaga nie tylko znalezienia hipotezy, ale również sprawdzenia, czy ma ona potwierdzenie w faktach." }
     ],
     extendedBlocks: [
       { type: "group", className: "task-prompt-box", blocks: [
@@ -137,6 +138,54 @@ const challengeDetails = {
           ["504", "583745", "320 zł", "Pending"]
         ] },
         { type: "text", content: "Przygotowano zapytanie, które miało pomóc zweryfikować status płatności dla poszczególnych zamówień. Otrzymane wyniki sugerują jednak, że wszystkie zamówienia zostały opłacone.\n\nTwoim zadaniem jest ustalić, czy rzeczywiście możemy wyciągnąć taki wniosek.\n\nWykorzystaj AI do przeprowadzenia analizy. Nie wskazuj od razu, co Twoim zdaniem jest nieprawidłowe. Przedstaw dostępne dane i poproś o:\n- analizę możliwych przyczyn rozbieżności,\n- wskazanie informacji, których brakuje do potwierdzenia diagnozy,\n- zaplanowanie kolejnych kroków weryfikacji,\n- określenie, jakie dodatkowe dane lub testy pozwolą odróżnić poszczególne hipotezy.\n\nStopniowo uzupełniaj kontekst i obserwuj, czy AI potrafi zmienić kierunek analizy, gdy pojawiają się nowe informacje. Na koniec poproś o podsumowanie ustaleń oraz propozycję rozwiązania." }
+      ] }
+    ]
+  },
+  9: {
+    blocks: [
+      { type: "plain", content: "W systemach rzadko coś dzieje się w oderwaniu od reszty. Jedno zdarzenie uruchamia kolejne, a wynik końcowy często zależy od wielu powiązanych ze sobą elementów.\n\nAI może pomóc prześledzić taki ciąg zdarzeń, zrozumieć zależności i zobaczyć, jak poszczególne działania prowadzą do określonego rezultatu." },
+      { type: "group", className: "task-prompt-box", blocks: [
+        { type: "text", content: "Wysyłasz list do Świętego Mikołaja. Kilka dni później pod drzewkiem czeka na Ciebie wymarzony prezent. Ale co wydarzyło się pomiędzy?" },
+        { type: "prompt", content: "Zarządzasz fabryką Świętego Mikołaja. Pomóż mi prześledzić cały proces realizacji prezentu: od momentu otrzymania listu aż po dostarczenie paczki pod choinkę.\n\nRozpisz kolejne etapy procesu i pokaż:\n- jakie zdarzenia uruchamiają następne działania,\n- jakie informacje są przekazywane między poszczególnymi etapami,\n- które działania zależą od wcześniejszych,\n- co może się wydarzyć, jeśli jeden z etapów się opóźni lub nie zostanie wykonany.\nPrzedstaw to jako logiczny ciąg powiązanych ze sobą zdarzeń." },
+        { type: "text", content: "Co się stanie, jeśli na etapie pakowania okaże się, że brakuje jednego elementu prezentu? Poproś AI o analizę, na które kolejne etapy wpłynie ta zmiana i jakie mogą być jej konsekwencje." }
+      ] },
+      { type: "plain", className: "takeaway", content: "Jedno zdarzenie może uruchomić cały łańcuch kolejnych działań. Zrozumienie tych powiązań pomaga zobaczyć nie tylko pojedynczy element, ale działanie całego systemu." }
+    ],
+    extendedBlocks: [
+      { type: "group", className: "task-prompt-box", blocks: [
+        { type: "text", content: "Wybierz problem ze swojej pracy, którego rozwiązanie może zależeć od kilku elementów systemu. Przedstaw AI różne obserwacje, fragmenty kodu, wyniki lub informacje z procesu, nawet jeśli nie masz pewności, czy są ze sobą powiązane.\n\nMożesz celowo dodać informacje, które nie mają znaczenia dla analizowanego problemu, aby sprawdzić, czy AI potrafi oddzielić istotne dane od szumu informacyjnego.\n\nPoproś AI o przeanalizowanie możliwych zależności i pokazanie, jak poszczególne elementy mogą na siebie wpływać. Następnie zmień jeden z nich i sprawdź, jakie konsekwencje może to wywołać w pozostałych częściach systemu.\n\nNie zakładaj, że wszystkie informacje muszą być ze sobą powiązane. Sprawdź, czy AI potrafi odróżnić rzeczywiste zależności od przypuszczeń." }
+      ] }
+    ]
+  },
+  10: {
+    blocks: [
+      { type: "plain", content: "Kod może działać, ale niekoniecznie robić dokładnie to, co powinien. Może zawierać ukryte błędy, nie obsługiwać nietypowych przypadków albo działać nieoptymalnie, zużywając niepotrzebnie zasoby.\n\nAI może pełnić rolę dodatkowego recenzenta: analizować kod, wskazywać potencjalne problemy i proponować usprawnienia. Nie oznacza to jednak, że każda uwaga jest słuszna. Warto nauczyć się nie tylko prosić o CR, ale też weryfikować jego wyniki." },
+      { type: "group", className: "task-prompt-box", blocks: [
+        { type: "text", content: "Przygotowujesz raport zawierający zlecenia, dane klientów, informacje o wykonanych operacjach oraz ostatni status każdego zlecenia. Sprawdzasz poniższe zapytanie:" },
+        { type: "code", content: "SELECT\n    o.order_id,\n    c.client_name,\n    c.client_type,\n    o.order_date,\n    o.status,\n    COUNT(op.operation_id) AS operation_count,\n    SUM(op.amount) AS total_amount,\n    MAX(h.change_date) AS last_status_change,\n    CASE\n        WHEN SUM(op.amount) > 10000 THEN 'HIGH'\n        WHEN SUM(op.amount) > 5000 THEN 'MEDIUM'\n        ELSE 'LOW'\n    END AS order_category\nFROM orders o\nJOIN clients c ON o.client_id = c.client_id\nLEFT JOIN operations op ON o.client_id = op.client_id\nLEFT JOIN order_status_history h ON o.order_id = h.order_id\nWHERE o.order_date >= '2026-01-01'\n    AND o.status <> 'CANCELLED'\n    AND o.client_id IN (\n        SELECT client_id\n        FROM clients\n        WHERE country = 'PL'\n    )\n    AND op.amount > 0\nGROUP BY\n    o.order_id,\n    c.client_name,\n    c.client_type,\n    o.order_date,\n    o.status\nORDER BY\n    total_amount DESC,\n    last_status_change DESC;" },
+        { type: "text", content: "Twoim zadaniem jest wykorzystanie AI do przeprowadzenia szczegółowego code review. Przygotuj własne polecenie, w którym określisz:\n- jaki cel ma realizować zapytanie,\n- jakie obszary AI powinna przeanalizować (np. logika, relacje między tabelami, agregacje, wydajność, przypadki brzegowe),\n- jak powinna przedstawić wykryte problemy i uzasadnić swoje uwagi,\n- czego oczekujesz przed zaproponowaniem ewentualnych poprawek.\n\nWybierz jeden z problemów wskazanych przez AI. Poproś o pokazanie na przykładowych danych, jak on wpływa na wynik raportu. Następnie uzyskaj propozycję poprawki i wyjaśnienie najważniejszych zmian." }
+      ] },
+      { type: "plain", className: "takeaway", content: "Kod, który działa, nie zawsze jest kodem, który działa dobrze. Naucz się wykorzystywać AI, żeby dostrzegać problemy, których łatwo nie zauważyć na pierwszy rzut oka." }
+    ],
+    extendedBlocks: [
+      { type: "group", className: "task-prompt-box", blocks: [
+        { type: "text", content: "Wybierz fragment kodu ze swojej codziennej pracy, niezależnie od języka programowania czy technologii.\n\nPrzygotuj prompt do AI, zlecając kompleksowy code review. Możesz wskazać obszary, które szczególnie Cię interesują, np. logikę, wydajność, obsługę błędów, bezpieczeństwo lub przypadki brzegowe.\n\nNie przyjmuj wszystkich uwag bezkrytycznie. Poproś o uzasadnienie, przykłady sytuacji, w których problemy mogą wystąpić oraz sposób ich zweryfikowania." }
+      ] }
+    ]
+  },
+  11: {
+    blocks: [
+      { type: "plain", content: "Nie każde działanie warto wykonywać od razu. Czasem pozornie niewielka zmiana może mieć konsekwencje dla wielu innych elementów. Dlatego przed podjęciem działania warto zastanowić się, czego dokładnie dotyczy, co może na nie wpłynąć i co stanie się później.\n\nAI może pomóc zaplanować kolejne kroki, przewidzieć potencjalne problemy i przygotować sposób weryfikacji rezultatów." },
+      { type: "group", className: "task-prompt-box", blocks: [
+        { type: "text", content: "Święty Mikołaj przygotowuje się do rozdania prezentów. W ostatniej chwili okazuje się, że część paczek ma błędne etykiety adresowe. Trzeba je poprawić, ale nie można dopuścić do sytuacji, w której prezenty trafią do niewłaściwych osób, zostaną pominięte albo wysłane dwukrotnie.\n\nTwoim zadaniem jest zaplanowanie bezpiecznego przeprowadzenia takiej operacji." },
+        { type: "prompt", content: "W fabryce Świętego Mikołaja wykryto błędne etykiety adresowe na części przygotowanych paczek. Musimy poprawić dane przed wysyłką.\n\nPomóż mi zaplanować tę operację tak, aby uniknąć pomyłek i niepożądanych konsekwencji.\n\nUwzględnij:\n- jak ustalić, których paczek dotyczy problem,\n- jak zweryfikować poprawność nowych adresów,\n- jakie inne elementy procesu mogą być zależne od tych danych,\n- w jakiej kolejności przeprowadzić zmiany,\n- jak sprawdzić, czy wszystko zostało poprawnie zaktualizowane.\n\nNie przechodź od razu do realizacji. Najpierw przedstaw plan działania, możliwe ryzyka i sposób kontroli na poszczególnych etapach." },
+        { type: "text", content: "Przeanalizuj alternatywne scenariusze, np. co się stanie, jeśli część paczek została już wysłana albo nowe adresy okażą się nieprawidłowe? Czy zaproponowany plan nadal będzie bezpieczny?" }
+      ] },
+      { type: "plain", className: "takeaway", content: "Dobre rozwiązanie to nie tylko takie, które osiąga cel, ale również takie, które nie powoduje nieprzewidzianych problemów po drodze." }
+    ],
+    extendedBlocks: [
+      { type: "group", className: "task-prompt-box", blocks: [
+        { type: "text", content: "W fabryce Świętego Mikołaja sytuacja staje się coraz bardziej skomplikowana:\n- część paczek jest już zapakowana i czeka w saniach,\n- część znajduje się w drodze do sortowni,\n- niektóre prezenty mają wspólne adresy dostawy,\n- poszczególne działy korzystają z różnych wersji listy adresowej,\n- niektóre paczki mogą nie dotrzeć na czas, jeśli zostaną ponownie skierowane do poprawy.\n\nDo Wigilii zostało niewiele czasu. Obowiązuje nas SLA - prezenty muszą dotrzeć przed rozpoczęciem świątecznej kolacji. Nie możemy po prostu zatrzymać całego procesu i zacząć od nowa.\n\nPoprowadź z AI analizę sytuacji. Nie przedstawiaj wszystkich komplikacji od razu, dodawaj je stopniowo, obserwując, jak AI aktualizuje swoje rekomendacje.\n\nPoproś o:\n- ocenę ryzyka poszczególnych problemów i ich wpływu na realizację całego procesu,\n- określenie, które sytuacje można jeszcze naprawić, a które mogą wymagać zaakceptowania straty,\n- ustalenie priorytetów i wskazanie, na czym warto skupić ograniczone zasoby,\n- zaproponowanie alternatywnych scenariuszy działania,\n- ocenę, jakie konsekwencje może mieć opóźnienie lub rezygnacja z naprawy wybranych problemów.\n\nNa koniec przygotuj rekomendowany plan działania, uwzględniający ograniczenia czasowe, ryzyka i możliwe straty.\n\nWażne: nie szukaj rozwiązania, w którym wszystko kończy się idealnie. Czasami najlepszą decyzją jest ograniczenie strat i uratowanie tego, co jeszcze można uratować." }
       ] }
     ]
   }
@@ -185,6 +234,7 @@ function formatTextNodes(element) {
 const done = loadCompletedDays();
 const calendar = document.querySelector("#calendar");
 const modal = document.querySelector("#modal");
+const finaleModal = document.querySelector("#finale-modal");
 const garland = document.querySelector(".garland");
 let selectedDay;
 let modalOpenerDay;
@@ -384,17 +434,34 @@ function appendBlock(container, { type, content, headers, rows }) {
 }
 
 document.querySelector("#done-button").addEventListener("click", () => {
+  const beforeCompletion = done.size;
   if (done.has(selectedDay.day)) done.delete(selectedDay.day); else done.add(selectedDay.day);
   localStorage.setItem("december-done", JSON.stringify([...done]));
   updateFestiveProgress();
   renderCalendar();
   closeModal();
+  const allChallengesCompleted = challenges.length === challenges.filter(({ day }) => done.has(day)).length;
+  if (beforeCompletion < challenges.filter(({ day }) => done.has(day)).length && allChallengesCompleted) openFinale();
 });
 document.querySelector("#more-button").addEventListener("click", () => {
   const proSection = document.querySelector("#pro-section");
   proSection.hidden = !proSection.hidden;
   document.querySelector("#more-button").textContent = proSection.hidden ? "[ CHCĘ ZROBIĆ WIĘCEJ ]" : "[ UKRYJ ZADANIE DODATKOWE ]";
 });
+const openFinale = () => {
+  finaleModal.classList.remove("hidden");
+  finaleModal.style.display = "grid";
+  finaleModal.focus();
+};
+const closeFinale = () => {
+  if (finaleModal.classList.contains("hidden")) return;
+  finaleModal.classList.add("hidden");
+  finaleModal.style.display = "none";
+  const opener = document.querySelector('.day-card[data-day="31"]');
+  if (opener) opener.focus();
+};
+document.querySelector("#finale-button").addEventListener("click", closeFinale);
+finaleModal.addEventListener("click", (event) => { if (event.target === finaleModal) closeFinale(); });
 const closeModal = () => {
   if (modal.classList.contains("hidden")) return;
   modal.classList.add("hidden");
@@ -416,6 +483,23 @@ modal.addEventListener("keydown", (event) => {
     first.focus();
   }
 });
-document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeModal(); });
+finaleModal.addEventListener("keydown", (event) => {
+  if (event.key !== "Tab") return;
+  const controls = [...finaleModal.querySelectorAll("button")];
+  const first = controls[0];
+  const last = controls[controls.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+  if (!finaleModal.classList.contains("hidden")) closeFinale();
+  else closeModal();
+});
 updateFestiveProgress();
 renderCalendar();

@@ -1,7 +1,7 @@
 :root { color-scheme: dark; --bg: #07191d; --panel: #0c2326; --line: #315451; --text: #e5eee9; --muted: #91aaa1; --green: #83c7a2; --amber: #d8b779; --red: #bb7772; --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.6; }
-body.festive-3::after { opacity: .12; background-size: 240px 240px; }
+body.festive-3::after { opacity: .12; background-size: 240px 240px; animation: snow-fall 18s linear infinite; }
 body.festive-12 .reindeer-top { opacity: 1; transform: translateY(0); }
 body.festive-14 .reindeer-top { opacity: 0; transform: translateY(8px); }
 body.festive-14 .reindeer-bottom { opacity: 1; transform: translateY(0) scaleX(-1); }
@@ -45,6 +45,8 @@ body.festive-21 .fireworks { z-index: 1; }
 .gifts-top-extra { position: absolute; left: clamp(120px, 18vw, 260px); bottom: 18px; z-index: 3; width: clamp(86px, 13vw, 125px); height: auto; display: none; opacity: 0; transform: translateY(8px); transition: opacity .6s ease, transform .6s ease; image-rendering: pixelated; }.gift-purple { fill: #8062a8; }.gift-purple-ribbon { fill: #e4c56f; }.gift-purple-bow { fill: #d2ae58; }.gift-orange { fill: #d97742; }.gift-orange-ribbon { fill: #82b8d5; }.gift-orange-bow { fill: #7aa9c5; }.gift-teal { fill: #3b8f86; }.gift-teal-ribbon { fill: #e5bf61; }.gift-teal-bow { fill: #d4ae55; }
 body::before { content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .01; background: repeating-linear-gradient(0deg, transparent 0 3px, #fff 4px); z-index: 3; }
 body::after { content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .08; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%3Cg fill='%23c8e1d7' font-family='monospace' font-size='15'%3E%3Ctext x='28' y='48'%3E*%3C/text%3E%3Ctext x='170' y='92'%3E%C2%B7%3C/text%3E%3Ctext x='300' y='38'%3E*%3C/text%3E%3Ctext x='92' y='188'%3E%C2%B7%3C/text%3E%3Ctext x='246' y='228'%3E*%3C/text%3E%3Ctext x='22' y='310'%3E%C2%B7%3C/text%3E%3Ctext x='316' y='330'%3E*%3C/text%3E%3C/g%3E%3C/svg%3E"); background-repeat: repeat; z-index: 0; }
+@keyframes snow-fall { 0% { background-position: 0 0; } 100% { background-position: 48px 360px; } }
+@media (prefers-reduced-motion: reduce) { body.festive-3::after { animation: none; } }
 .shell { position: relative; z-index: 1; width: min(1080px, calc(100% - 32px)); margin: 0 auto; padding: 16px 0 48px; }
 .topbar, .section-heading, .modal-actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .topbar { padding-bottom: 20px; border-bottom: 1px solid var(--line); }
@@ -106,6 +108,15 @@ h2 { margin: 0; font-size: clamp(1.4rem, 3vw, 2.2rem); font-family: var(--mono);
 .garland.off .light { opacity: .28; box-shadow: none; }.garland.off .garland-wire path { stroke: #1c3b3b; }
 .prompt-box::after { content: "”"; color: var(--text); font-style: normal; }
 .modal-actions { justify-content: flex-end; }
+.finale-modal { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 16px; background: #031015c9; overflow-y: auto; }
+.finale-modal.hidden { display: none; }
+.finale-card { position: relative; width: min(620px, 100%); padding: clamp(32px, 7vw, 56px); border: 1px solid var(--amber); background: var(--panel); box-shadow: 0 0 0 6px #07191d, 0 0 48px #d8b77933; text-align: center; }
+.finale-card h2 { margin: 18px 0 12px; color: var(--amber); }
+.finale-copy { max-width: 48ch; margin: 0 auto 28px; color: var(--muted); }
+.finale-signature { display: block; margin-top: 16px; text-align: right; }
+.finale-wishes { margin: 0 0 30px; color: var(--text); font-family: var(--mono); font-size: clamp(1.05rem, 3vw, 1.35rem); line-height: 1.7; }
+.finale-wishes strong { color: var(--green); }
+body.festive-21 .finale-modal ~ .fireworks { z-index: 21; }
 .snowbank { position: absolute; right: -1px; bottom: -1px; left: -1px; z-index: 2; width: calc(100% + 2px); height: 52px; pointer-events: none; opacity: 0; transform: translateY(6px); transition: opacity .6s ease, transform .6s ease; }
 body.festive-3 .snowbank { opacity: 1; transform: translateY(0); }
 .snowbank-base { fill: #f5fbff; }.snowbank-blue { fill: #8ebbd5; }.snowbank-highlight { fill: #ffffff; }
